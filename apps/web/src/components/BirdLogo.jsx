@@ -1,19 +1,7 @@
 import React from 'react';
 
-/**
- * Real GMDS brand bird — served as an <img>, not a drawn SVG.
- *
- * Priority:
- *   1. If /bird.png (or /bird.svg) exists in apps/web/public/, use that.
- *   2. Otherwise fall back to the Hostinger-hosted brand asset.
- *
- * To self-host the logo: save the file to apps/web/public/bird.png and it
- * will be picked up automatically (no code change needed).
- */
-const FALLBACK_SRC =
-  'https://horizons-cdn.hostinger.com/41f08a37-28d2-45b3-a758-ebd6cdef8c1e/1379502dbc027119db4b230911e57743.png';
-
-const LOCAL_SRC = '/bird.png';
+// GMDS brand mark, served from apps/web/public/logo.png.
+const LOGO_SRC = '/logo.png';
 
 const BirdLogo = ({
   className = 'h-12 w-12',
@@ -21,18 +9,14 @@ const BirdLogo = ({
   src,
   draggable = false
 }) => {
-  const [failed, setFailed] = React.useState(false);
-  const resolvedSrc = src || (failed ? FALLBACK_SRC : LOCAL_SRC);
+  const resolvedSrc = src || LOGO_SRC;
 
   return (
     <img
       src={resolvedSrc}
       alt={title}
-      className={className}
+      className={`rounded-[13%] ${className}`}
       draggable={draggable}
-      onError={() => {
-        if (!failed) setFailed(true);
-      }}
     />
   );
 };

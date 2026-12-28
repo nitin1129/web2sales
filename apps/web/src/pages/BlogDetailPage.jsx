@@ -5,6 +5,8 @@ import { Calendar, Clock, ArrowLeft, User, ArrowRight } from 'lucide-react';
 import api, { resolveImageUrl } from '@/lib/apiClient';
 import SEO, { SITE_URL } from '@/components/SEO.jsx';
 import Starfield from '@/components/Starfield.jsx';
+import Breadcrumbs from '@/components/Breadcrumbs.jsx';
+import { postService } from '@/lib/postTopics.js';
 
 const calculateReadTime = (content) => {
   if (!content) return 1;
@@ -78,6 +80,7 @@ const BlogDetailPage = () => {
     );
   }
 
+  const service = postService(blog);
   const seo = blog.seo || {};
   const metaTitle = seo.metaTitle || blog.title;
   const metaDescription = seo.metaDescription || blog.excerpt || blog.title;
@@ -108,7 +111,7 @@ const BlogDetailPage = () => {
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` }
     },
     keywords: keywords || undefined,
-    articleSection: blog.category || undefined,
+    articleSection: service.group.name,
     inLanguage: 'en-IN'
   };
 
@@ -142,19 +145,18 @@ const BlogDetailPage = () => {
         <section className="page-hero relative">
           <Starfield density={0.6} />
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-            <Link
-              to="/blogs"
-              className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-white transition-colors mb-8"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to blog
-            </Link>
+            <Breadcrumbs
+              jsonLd={false}
+              className="mb-8"
+              items={[
+                { name: 'Blog', path: '/blogs' },
+                { name: blog.title, path: postPath }
+              ]}
+            />
 
-            {blog.category && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-accent mb-5">
-                {blog.category}
-              </span>
-            )}
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-accent mb-5">
+              {service.group.name}
+            </span>
 
             <h1 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] max-w-3xl">
               {blog.title}
@@ -218,13 +220,13 @@ const BlogDetailPage = () => {
           <div className="mt-12 dark-section rounded-[2rem] p-10 md:p-14 text-center">
             <div className="relative z-10">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
-                Ready to transform your website?
+                {service.name}
               </h2>
               <p className="text-slate-300 mb-8 max-w-xl mx-auto">
-                Let's turn your website into a 24×7 sales machine.
+                {service.promise}
               </p>
-              <Link to="/services" className="btn-primary">
-                View our services <ArrowRight className="ml-2 h-4 w-4" />
+              <Link to={service.href} className="btn-primary">
+                See how it works and what it costs <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </div>
           </div>

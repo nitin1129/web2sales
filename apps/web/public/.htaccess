@@ -27,6 +27,13 @@
 	# which is stale between deploys but still valid.
 	# ------------------------------------------------------------------------
 
+	# --- Moved pages (keep in step with src/lib/redirects.js) ----------------
+	RewriteRule ^resources/case-studies/?$ /work [R=301,L]
+	RewriteRule ^resources/(?:seo-guides|optimisation-tips)/?$ /resources/guides [R=301,L]
+	RewriteRule ^resources/(?:seo-guides|optimisation-tips)/([^/]+)/?$ /resources/guides/$1 [R=301,L]
+	RewriteRule ^webinars/?$ /resources/guides [R=301,L]
+	# ------------------------------------------------------------------------
+
 	# SPA fallback — send everything that isn't a real file/dir to index.html
 	RewriteCond %{REQUEST_FILENAME} !-f
 	RewriteCond %{REQUEST_FILENAME} !-d

@@ -1,4 +1,5 @@
 import {
+  Briefcase,
   ShoppingBag,
   Stethoscope,
   Building2,
@@ -16,7 +17,8 @@ import {
  * A blog post's `track` field is either an empty string (general blog) or a
  * `${section}:${slug}` string like `industries:d2c` or `resources:seo-guides`.
  *
- * Sub-pages: /industries/:slug and /resources/:slug filter blogs by track.
+ * Sub-pages: /industries/:slug lists its own track; /resources/guides lists all
+ * three resource tracks together.
  * Admin: dropdown options are derived from these arrays.
  *
  * To add a new industry or resource type:
@@ -28,20 +30,28 @@ import {
 
 export const INDUSTRY_TRACKS = [
   {
-    slug: 'd2c',
-    label: 'D2C Brands',
-    icon: ShoppingBag,
-    tagline: 'Stop renting customers from marketplaces',
-    description:
-      'Marketplace fees eat your margin and conversion on your own site is half what it should be. Posts here break down what we change to fix that — for skincare, food, fashion, and beyond.'
-  },
-  {
     slug: 'healthcare',
     label: 'Healthcare',
     icon: Stethoscope,
     tagline: 'Trust signals first, lead capture second',
     description:
       'Patients vet you in 8 seconds and most clinics lose appointments to whoever ranks first. The articles below cover credibility cues, schema markup for doctors, and appointment-flow design.'
+  },
+  {
+    slug: 'local-businesses',
+    label: 'Local Businesses',
+    icon: Store,
+    tagline: "Show up when 'near me' searches happen",
+    description:
+      "You're the best in town but invisible online. Posts here cover Google Business Profile, service-area schema, multi-location landing pages, and local SEO that works in tier-2 cities."
+  },
+  {
+    slug: 'd2c',
+    label: 'D2C Brands',
+    icon: ShoppingBag,
+    tagline: 'Stop renting customers from marketplaces',
+    description:
+      'Marketplace fees eat your margin and conversion on your own site is half what it should be. Posts here break down what we change to fix that — for skincare, food, fashion, and beyond.'
   },
   {
     slug: 'real-estate',
@@ -60,20 +70,20 @@ export const INDUSTRY_TRACKS = [
       'High traffic, low applications. The articles below cover enrolment-focused page design, counsellor-friendly forms, and outcome storytelling that convinces parents.'
   },
   {
-    slug: 'local-businesses',
-    label: 'Local Businesses',
-    icon: Store,
-    tagline: "Show up when 'near me' searches happen",
-    description:
-      "You're the best in town but invisible online. Posts here cover Google Business Profile, service-area schema, multi-location landing pages, and local SEO that works in tier-2 cities."
-  },
-  {
     slug: 'startups',
     label: 'Startups',
     icon: Rocket,
     tagline: 'Ship a credible launch site in days, not months',
     description:
       'Investor due diligence opens your site first. The articles below cover launch-ready site design, founder-led SEO, beta capture flows, and looking less like a template than every other startup.'
+  },
+  {
+    slug: 'consultants',
+    label: 'Consultants and professionals',
+    icon: Briefcase,
+    tagline: 'Get found and booked beyond your referrals',
+    description:
+      'For consultants, advisors and independent professionals who are new online and want enquiries, not just a website.'
   }
 ];
 

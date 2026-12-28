@@ -6,6 +6,7 @@ import webinars from './webinars.js';
 import auth from './auth.js';
 import upload from './upload.js';
 import seo from './seo.js';
+import partners from './partners.js';
 
 const router = Router();
 
@@ -17,5 +18,6 @@ export default () => {
 	router.use('/api/videos', videos);
 	router.use('/api/webinars', webinars);
 	router.use('/api/upload', upload);
+	router.use('/api/partners', partners);
 	return router;
 };

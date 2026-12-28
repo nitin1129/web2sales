@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { LogOut, FileText, Video, Mic, ExternalLink } from 'lucide-react';
+import { LogOut, FileText, Video, Mic, Users, ExternalLink } from 'lucide-react';
 import { Toaster } from '@/components/ui/toaster';
 import { clearToken } from '@/lib/apiClient';
 
@@ -58,6 +58,15 @@ const AdminLayout = () => {
                   <Mic className="h-4 w-4" />
                   Webinars
                 </NavLink>
+                <NavLink
+                  to="/admin/partners"
+                  className={({ isActive }) =>
+                    `${linkBase} ${isActive ? activeCls : inactiveCls}`
+                  }
+                >
+                  <Users className="h-4 w-4" />
+                  Partners
+                </NavLink>
               </nav>
             </div>
             <div className="flex items-center gap-2">
@@ -82,7 +91,9 @@ const AdminLayout = () => {
         </div>
       </header>
       <main className="flex-1">
-        <Outlet />
+        <Suspense fallback={<div className="min-h-screen" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Toaster />
     </div>

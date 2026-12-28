@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, CalendarClock, Instagram, Linkedin } from 'lucide-react';
 import BirdLogo from './BirdLogo.jsx';
+import { GROUPS, groupHref } from '@/data/services.js';
+import { ALL_INDUSTRIES } from '@/lib/tracks.js';
 
 const socials = [
   {
@@ -16,43 +18,43 @@ const socials = [
   }
 ];
 
-// Top-level pages — flat single-link items (Industries / Resources get their
-// own grouped columns below since they each have many sub-pages).
-const siteLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'Services', path: '/services' },
-  { name: 'Process', path: '/process' },
+const servicesLinks = [
+  ...GROUPS.map((g) => ({ name: g.name, path: groupHref(g.slug) })),
+  { name: 'Website audit', path: '/services/website-audit' },
+  { name: 'Lead-generating website', path: '/services/lead-generating-website' },
+  { name: 'SEO blog writing', path: '/services/seo-blog-writing' }
+];
+
+const industriesLinks = [
+  { name: 'Clinic Growth Package', path: '/industries/healthcare/clinics' },
+  ...ALL_INDUSTRIES.map((i) => ({ name: i.label, path: i.href }))
+];
+
+const workLinks = [
+  { name: 'Case studies', path: '/work' },
+  { name: 'Testimonials', path: '/work/testimonials' },
+  { name: 'Videos', path: '/videos' },
+  { name: 'Blog', path: '/blogs' },
+  { name: 'Guides', path: '/resources/guides' }
+];
+
+const companyLinks = [
   { name: 'About', path: '/about' },
+  { name: 'Process', path: '/process' },
+  { name: 'Pricing', path: '/pricing' },
+  { name: 'Referral program', path: '/referral-program' },
+  { name: 'Partner agreement', path: '/partner-agreement' },
   { name: 'Contact', path: '/contact' }
 ];
 
-// Each industry has its own posts feed at /industries/:slug.
-const industriesLinks = [
-  { name: 'D2C Brands', path: '/industries/d2c' },
-  { name: 'Healthcare', path: '/industries/healthcare' },
-  { name: 'Real Estate', path: '/industries/real-estate' },
-  { name: 'Education', path: '/industries/education' },
-  { name: 'Local Businesses', path: '/industries/local-businesses' },
-  { name: 'Startups', path: '/industries/startups' }
-];
-
-const resourcesLinks = [
-  { name: 'Blog', path: '/blogs' },
-  { name: 'SEO Guides', path: '/resources/seo-guides' },
-  { name: 'Optimisation Tips', path: '/resources/optimisation-tips' },
-  { name: 'Case Studies', path: '/resources/case-studies' },
-  { name: 'Videos', path: '/videos' },
-  { name: 'Webinars', path: '/webinars' }
-];
-
 const legalLinks = [
-  { name: 'Privacy Policy', path: '/privacy' },
-  { name: 'Terms of Service', path: '/terms' },
-  { name: 'Refund Policy', path: '/refund-policy' },
-  { name: 'Cookie Policy', path: '/cookies' }
+  { name: 'Privacy', path: '/privacy' },
+  { name: 'Terms', path: '/terms' },
+  { name: 'Refund', path: '/refund-policy' },
+  { name: 'Cookies', path: '/cookies' }
 ];
 
-const LinkColumn = ({ title, items }) => (
+const LinkColumn = ({ title, items, note }) => (
   <div className="space-y-4">
     <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">
       {title}
@@ -69,6 +71,7 @@ const LinkColumn = ({ title, items }) => (
         </li>
       ))}
     </ul>
+    {note && <p className="text-xs leading-relaxed text-slate-500">{note}</p>}
   </div>
 );
 
@@ -81,9 +84,9 @@ const Footer = () => {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Top: brand on left, link columns on right */}
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr] items-start">
+        <div className="grid gap-10 grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.4fr_1.1fr_1.1fr_1fr_1fr_0.7fr] items-start">
           {/* Brand column — kept tight so it doesn't tower over the link columns */}
-          <div className="space-y-4 max-w-sm md:col-span-2 lg:col-span-1">
+          <div className="space-y-4 max-w-sm col-span-2 md:col-span-3 lg:col-span-1">
             <Link
               to="/"
               className="group inline-flex items-center gap-3"
@@ -128,7 +131,7 @@ const Footer = () => {
                 className="flex items-center gap-2 text-sm font-semibold text-accent hover:text-white transition-colors"
               >
                 <CalendarClock className="h-3.5 w-3.5 flex-shrink-0" />
-                Schedule a meeting
+                Book a free call
               </Link>
             </div>
 
@@ -157,10 +160,14 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Link columns — Site, Industries, Resources, Legal */}
-          <LinkColumn title="Site" items={siteLinks} />
+          <LinkColumn title="Services" items={servicesLinks} />
           <LinkColumn title="Industries" items={industriesLinks} />
-          <LinkColumn title="Resources" items={resourcesLinks} />
+          <LinkColumn title="Work and resources" items={workLinks} />
+          <LinkColumn
+            title="Company"
+            items={companyLinks}
+            note="Earn ₹2,000 for every website project you refer."
+          />
           <LinkColumn title="Legal" items={legalLinks} />
         </div>
 

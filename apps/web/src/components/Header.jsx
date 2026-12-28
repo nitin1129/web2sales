@@ -1,64 +1,151 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  Menu,
-  X,
-  ArrowUpRight,
+  ArrowRight,
+  BookOpen,
+  Briefcase,
   CalendarClock,
   ChevronDown,
-  ShoppingBag,
-  Stethoscope,
-  Building2,
-  GraduationCap,
-  Store,
-  Rocket,
+  Gift,
+  HeartPulse,
+  Info,
+  ListChecks,
+  Menu,
+  MessageSquareQuote,
   Newspaper,
-  BookOpen,
-  Lightbulb,
-  FileBarChart,
   Video,
-  Mic
+  X
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import BirdLogo from './BirdLogo.jsx';
 import NavDropdown from './NavDropdown.jsx';
-
-const simpleLinks = [
-  { name: 'Home', path: '/' },
-  { name: 'Services', path: '/services' },
-  { name: 'Process', path: '/process' },
-  { name: 'About', path: '/about' },
-  { name: 'Contact', path: '/contact' }
-];
+import { WhatsAppUsButton } from './Cta.jsx';
+import { GROUPS, SERVICES, groupHref } from '@/data/services.js';
+import { ALL_INDUSTRIES } from '@/lib/tracks.js';
+import { BOOK_CALL_PATH } from '@/lib/whatsapp.js';
+import { useHasVideos } from '@/hooks/use-has-videos.js';
 
 const industriesItems = [
-  { icon: ShoppingBag, label: 'D2C Brands', description: 'Stop renting customers from marketplaces.', to: '/industries/d2c' },
-  { icon: Stethoscope, label: 'Healthcare', description: 'Trust signals first, leads second.', to: '/industries/healthcare' },
-  { icon: Building2, label: 'Real Estate', description: 'Listings that convert, not just look pretty.', to: '/industries/real-estate' },
-  { icon: GraduationCap, label: 'Education', description: 'Programs that fill, not just rank.', to: '/industries/education' },
-  { icon: Store, label: 'Local Businesses', description: 'Show up for "near me" searches.', to: '/industries/local-businesses' },
-  { icon: Rocket, label: 'Startups', description: 'Credible launch sites in 2-3 weeks.', to: '/industries/startups' }
+  {
+    icon: HeartPulse,
+    label: 'Clinic Growth Package',
+    description: 'More patients from Google and WhatsApp.',
+    to: '/industries/healthcare/clinics',
+    badge: 'New',
+    highlight: true
+  },
+  ...ALL_INDUSTRIES.map((i) => ({
+    icon: i.icon,
+    label: i.label,
+    description: `${i.tagline}.`,
+    to: i.href
+  }))
 ];
+
+const caseStudies = { icon: Briefcase, label: 'Case studies', description: 'Projects for businesses like yours.', to: '/work' };
+const testimonials = { icon: MessageSquareQuote, label: 'Testimonials', description: 'What our clients say.', to: '/work/testimonials' };
+const videos = { icon: Video, label: 'Videos', description: 'Walkthroughs and client stories.', to: '/videos' };
 
 const resourcesItems = [
-  { icon: Newspaper, label: 'Blog', description: 'Playbooks, teardowns, case studies.', to: '/blogs' },
-  { icon: BookOpen, label: 'SEO Guides', description: 'Step-by-step technical + on-page.', to: '/resources/seo-guides' },
-  { icon: Lightbulb, label: 'Optimisation Tips', description: 'Quick fixes you can apply today.', to: '/resources/optimisation-tips' },
-  { icon: FileBarChart, label: 'Case Studies', description: 'Real projects, real numbers.', to: '/resources/case-studies' },
-  { icon: Video, label: 'Videos', description: 'Audit + design walkthroughs.', to: '/videos' },
-  { icon: Mic, label: 'Webinars', description: 'Live sessions with Q&A.', to: '/webinars' }
+  { icon: Newspaper, label: 'Blog', description: 'Playbooks, teardowns and how-tos.', to: '/blogs' },
+  { icon: BookOpen, label: 'Guides', description: 'SEO guides and optimisation tips.', to: '/resources/guides' }
 ];
 
-const mobileGroups = [
-  { name: 'Industries', basePath: '/industries', icon: ShoppingBag, items: industriesItems },
-  { name: 'Resources', basePath: '/resources', icon: Newspaper, items: resourcesItems }
+const aboutItems = [
+  { icon: Info, label: 'About us', description: 'The team behind Web2Sales.', to: '/about' },
+  { icon: ListChecks, label: 'How we work', description: 'Six steps, from first call to growth.', to: '/process' },
+  { icon: Gift, label: 'Referral program', description: 'Earn ₹2,000 per website project.', to: '/referral-program' }
 ];
+
+const ServicesMenu = ({ close }) => (
+  <>
+    <div className="grid grid-cols-4 gap-6 p-6">
+      {GROUPS.map((group) => {
+        const Icon = group.icon;
+        return (
+          <div key={group.slug}>
+            <Link
+              to={groupHref(group.slug)}
+              onClick={close}
+              className="flex items-center gap-2 text-sm font-bold text-primary hover:underline"
+            >
+              <Icon className="h-4 w-4" />
+              {group.name}
+            </Link>
+            <ul className="mt-2 -mx-2">
+              {group.services.map((slug) => (
+                <li key={slug}>
+                  <Link
+                    to={SERVICES[slug].href}
+                    onClick={close}
+                    className="block rounded-xl px-2 py-2 transition-colors hover:bg-primary/5"
+                  >
+                    <span className="block text-sm font-semibold text-slate-900">{SERVICES[slug].name}</span>
+                    <span className="mt-0.5 block text-xs text-slate-500 leading-snug">
+                      {SERVICES[slug].promise}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+    <div className="border-t border-slate-200/70 bg-slate-50/70 px-6 py-3">
+      <Link
+        to="/services"
+        onClick={close}
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+      >
+        See all services
+        <ArrowRight className="h-4 w-4" />
+      </Link>
+    </div>
+  </>
+);
+
+const MobileAccordion = ({ name, open, onToggle, children }) => (
+  <div className="rounded-2xl border border-slate-200/70 bg-white overflow-hidden">
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-expanded={open}
+      className={`flex w-full items-center justify-between px-4 py-3 text-base font-medium transition ${
+        open ? 'text-primary bg-primary/5' : 'text-slate-700'
+      }`}
+    >
+      {name}
+      <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
+    </button>
+    {open && <ul className="border-t border-slate-200/70 p-2">{children}</ul>}
+  </div>
+);
+
+const MobileLink = ({ to, label, description, badge }) => (
+  <li>
+    <Link to={to} className="block rounded-xl px-3 py-2.5 hover:bg-primary/5">
+      <span className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+        {label}
+        {badge && (
+          <span className="rounded-full bg-primary px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+            {badge}
+          </span>
+        )}
+      </span>
+      {description && (
+        <span className="mt-0.5 block text-xs text-slate-500 leading-snug">{description}</span>
+      )}
+    </Link>
+  </li>
+);
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [openMobileGroup, setOpenMobileGroup] = useState(null);
+  const [openGroup, setOpenGroup] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const hasVideos = useHasVideos();
+  const workItems = hasVideos ? [caseStudies, testimonials, videos] : [caseStudies, testimonials];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -69,207 +156,143 @@ const Header = () => {
 
   useEffect(() => {
     setIsMenuOpen(false);
-    setOpenMobileGroup(null);
-  }, [location.pathname]);
+    setOpenGroup(null);
+  }, [location.pathname, location.search]);
 
-  const isActive = (path) => location.pathname === path;
+  // While the drawer is open: stop the page scrolling behind it, and hide the
+  // floating WhatsApp button (index.css) so it can't cover Book a free call.
+  useEffect(() => {
+    document.body.toggleAttribute('data-menu-open', isMenuOpen);
+    if (!isMenuOpen) return undefined;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => desktop.matches && setIsMenuOpen(false);
+    desktop.addEventListener('change', onChange);
+    return () => {
+      document.body.removeAttribute('data-menu-open');
+      desktop.removeEventListener('change', onChange);
+    };
+  }, [isMenuOpen]);
+
+  const toggleGroup = (name) => setOpenGroup((current) => (current === name ? null : name));
+  const pricingActive = location.pathname === '/pricing';
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_6px_24px_-18px_rgba(15,23,42,0.35)]'
-          : 'bg-white/70 backdrop-blur-md border-b border-transparent'
+      className={`sticky top-0 z-50 transition-colors duration-300 ${
+        isMenuOpen
+          ? 'bg-white border-b border-slate-200/80'
+          : scrolled
+            ? 'bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_6px_24px_-18px_rgba(15,23,42,0.35)]'
+            : 'bg-white/70 backdrop-blur-md border-b border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-4">
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-3 group" aria-label="GMDS Technologies, home">
             <BirdLogo className="h-11 w-auto transition-transform duration-300 group-hover:scale-105" />
             <span className="hidden sm:inline-block text-lg font-semibold tracking-tight text-slate-900">
               GMDS Technologies
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-0.5">
-            {simpleLinks.slice(0, 3).map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`relative px-3 py-2 text-sm font-medium rounded-full transition-colors ${
-                  isActive(link.path) ? 'text-primary' : 'text-slate-600 hover:text-primary'
-                }`}
-              >
-                {link.name}
-                {isActive(link.path) && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-primary/10"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-              </Link>
-            ))}
-
-            <NavDropdown label="Industries" items={industriesItems} columns={2} />
-            <NavDropdown label="Resources" items={resourcesItems} columns={2} />
-
-            {simpleLinks.slice(3).map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`relative px-3 py-2 text-sm font-medium rounded-full transition-colors ${
-                  isActive(link.path) ? 'text-primary' : 'text-slate-600 hover:text-primary'
-                }`}
-              >
-                {link.name}
-                {isActive(link.path) && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-primary/10"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-              </Link>
-            ))}
+          <nav aria-label="Main" className="hidden lg:flex items-center">
+            <NavDropdown
+              label="Services"
+              activePrefix="/services"
+              mega
+              renderPanel={(close) => <ServicesMenu close={close} />}
+            />
+            <NavDropdown label="Industries" activePrefix="/industries" items={industriesItems} columns={2} />
+            <Link
+              to="/pricing"
+              aria-current={pricingActive ? 'page' : undefined}
+              className={`px-3 xl:px-4 py-2 text-sm font-medium rounded-full transition-colors ${
+                pricingActive ? 'text-primary' : 'text-slate-600 hover:text-primary'
+              }`}
+            >
+              Pricing
+            </Link>
+            <NavDropdown label="Work" activePrefix="/work" items={workItems} />
+            <NavDropdown label="Resources" activePrefix="/resources" items={resourcesItems} />
+            <NavDropdown label="About" items={aboutItems} align="right" />
           </nav>
 
-          <div className="hidden lg:flex items-center">
-            <Link
-              to="/contact?action=schedule"
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:shadow-primary/40 hover:-translate-y-0.5"
-            >
-              <CalendarClock className="h-4 w-4" />
-              <span className="hidden xl:inline">Schedule meeting</span>
-              <span className="xl:hidden">Schedule</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
+          <Link
+            to={BOOK_CALL_PATH}
+            className="hidden lg:inline-flex flex-shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition-all hover:shadow-primary/40 hover:-translate-y-0.5"
+          >
+            <CalendarClock className="h-4 w-4" />
+            Book a free call
+          </Link>
 
           <button
+            type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 transition focus:outline-none focus:ring-2 focus:ring-primary/40"
-            aria-label="Toggle menu"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="lg:hidden bg-white/95 backdrop-blur-xl border-t border-slate-200/80 max-h-[80vh] overflow-y-auto"
-          >
-            <nav className="px-4 py-4 space-y-1.5">
-              {simpleLinks.slice(0, 3).map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`block rounded-2xl px-4 py-3 text-base font-medium transition ${
-                    isActive(link.path)
-                      ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25'
-                      : 'text-slate-700 hover:bg-slate-100 hover:text-primary'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
-
-              {mobileGroups.map((group) => {
-                const isOpen = openMobileGroup === group.name;
-                return (
-                  <div key={group.name} className="rounded-2xl border border-slate-200/70 bg-white/60 overflow-hidden">
-                    <button
-                      type="button"
-                      onClick={() => setOpenMobileGroup(isOpen ? null : group.name)}
-                      className={`flex w-full items-center justify-between px-4 py-3 text-base font-medium transition ${
-                        isOpen ? 'text-primary bg-primary/5' : 'text-slate-700 hover:bg-slate-50'
-                      }`}
-                      aria-expanded={isOpen}
-                    >
-                      <span>{group.name}</span>
-                      <ChevronDown
-                        className={`h-4 w-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
-                      />
-                    </button>
-                    <AnimatePresence>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.18 }}
-                          className="border-t border-slate-200/70"
-                        >
-                          <ul className="p-2 space-y-1">
-                            {group.items.map((item) => {
-                              const Icon = item.icon;
-                              return (
-                                <li key={item.label}>
-                                  <Link
-                                    to={item.to || group.basePath}
-                                    className="flex items-start gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-700 hover:bg-primary/5 hover:text-primary transition-colors"
-                                  >
-                                    <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                                      <Icon className="h-4 w-4" />
-                                    </span>
-                                    <span className="flex-1 min-w-0">
-                                      <span className="flex items-center gap-1.5">
-                                        <span className="font-semibold">{item.label}</span>
-                                        {item.soon && (
-                                          <span className="inline-flex items-center rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-700">
-                                            Soon
-                                          </span>
-                                        )}
-                                      </span>
-                                      {item.description && (
-                                        <span className="mt-0.5 block text-xs text-slate-500 leading-snug">
-                                          {item.description}
-                                        </span>
-                                      )}
-                                    </span>
-                                  </Link>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-
-              {simpleLinks.slice(3).map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`block rounded-2xl px-4 py-3 text-base font-medium transition ${
-                    isActive(link.path)
-                      ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25'
-                      : 'text-slate-700 hover:bg-slate-100 hover:text-primary'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
-
-              <Link
-                to="/contact?action=schedule"
-                className="mt-2 flex items-center justify-center gap-2 rounded-2xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-semibold text-primary transition hover:bg-primary/10"
+      {isMenuOpen && (
+        <div className="lg:hidden absolute inset-x-0 top-full flex h-[calc(100dvh-5rem)] flex-col border-t border-slate-200/80 bg-white">
+          <nav aria-label="Main" className="flex-1 space-y-2 overflow-y-auto overscroll-contain px-4 py-4">
+            <p className="px-1 text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">Services</p>
+            {GROUPS.map((group) => (
+              <MobileAccordion
+                key={group.slug}
+                name={group.name}
+                open={openGroup === group.slug}
+                onToggle={() => toggleGroup(group.slug)}
               >
-                <CalendarClock className="h-4 w-4" />
-                Schedule meeting
-              </Link>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                <MobileLink to={groupHref(group.slug)} label={`All ${group.name} services`} />
+                {group.services.map((slug) => (
+                  <MobileLink
+                    key={slug}
+                    to={SERVICES[slug].href}
+                    label={SERVICES[slug].name}
+                    description={SERVICES[slug].promise}
+                  />
+                ))}
+              </MobileAccordion>
+            ))}
+            <Link to="/services" className="block px-1 py-1 text-sm font-semibold text-primary">
+              See all services
+            </Link>
+
+            <p className="px-1 pt-3 text-xs font-semibold uppercase tracking-[0.22em] text-slate-500">More</p>
+            <Link
+              to="/pricing"
+              className="block rounded-2xl border border-slate-200/70 px-4 py-3 text-base font-medium text-slate-700"
+            >
+              Pricing
+            </Link>
+            {[
+              ['Industries', industriesItems],
+              ['Work', workItems],
+              ['Resources', resourcesItems],
+              ['About', aboutItems]
+            ].map(([name, items]) => (
+              <MobileAccordion key={name} name={name} open={openGroup === name} onToggle={() => toggleGroup(name)}>
+                {items.map((item) => (
+                  <MobileLink key={item.to} {...item} />
+                ))}
+              </MobileAccordion>
+            ))}
+          </nav>
+
+          <div className="flex gap-2 border-t border-slate-200/80 bg-white p-4">
+            <Link to={BOOK_CALL_PATH} className="btn-primary flex-1 text-sm">
+              <CalendarClock className="mr-2 h-4 w-4" />
+              Book a free call
+            </Link>
+            <WhatsAppUsButton label="WhatsApp" className="btn-secondary px-4 text-sm" />
+          </div>
+        </div>
+      )}
     </header>
   );
 };

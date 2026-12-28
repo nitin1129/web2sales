@@ -105,6 +105,16 @@ export const api = {
 	deleteWebinar: (slug) =>
 		request(`/api/webinars/${encodeURIComponent(slug)}`, { method: 'DELETE', auth: true }),
 
+	// Referral partners
+	createPartner: (data) => request('/api/partners', { method: 'POST', body: data }),
+	adminListPartners: () => request('/api/partners', { auth: true }),
+	adminGetPartnerSensitive: (id) =>
+		request(`/api/partners/${encodeURIComponent(id)}/sensitive`, { auth: true }),
+	updatePartner: (id, data) =>
+		request(`/api/partners/${encodeURIComponent(id)}`, { method: 'PATCH', body: data, auth: true }),
+	deletePartner: (id) =>
+		request(`/api/partners/${encodeURIComponent(id)}`, { method: 'DELETE', auth: true }),
+
 	uploadImage: (file) => {
 		const form = new FormData();
 		form.append('image', file);

@@ -162,6 +162,15 @@
 }
 
 @layer utilities {
+	/* Mobile menu open: see Header.jsx */
+	body[data-menu-open] {
+		overflow: hidden;
+	}
+
+	body[data-menu-open] .wa-float {
+		display: none;
+	}
+
 	.bg-grid-soft {
 		background-image:
 			linear-gradient(to right, rgba(99, 81, 254, 0.06) 1px, transparent 1px),

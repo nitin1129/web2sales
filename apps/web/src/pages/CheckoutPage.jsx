@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckCircle, XCircle, AlertCircle, Lock, ArrowLeft, Shield } from 'lucide-react';
 import { Label } from '@/components/ui/label';
@@ -10,10 +10,13 @@ import { useToast } from '@/components/ui/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import pb from '@/lib/pocketbaseClient';
 import SEO from '@/components/SEO.jsx';
+import Breadcrumbs from '@/components/Breadcrumbs.jsx';
+import { buildCheckout, checkoutPath } from '@/data/offers.js';
 
 const CheckoutPage = () => {
   const { serviceId } = useParams();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { toast } = useToast();
   const { services, initiatePayment, paymentStatus, paymentDetails, resetPayment } = useAuth();
 
@@ -21,41 +24,29 @@ const CheckoutPage = () => {
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
 
-  const service = services[serviceId];
+  // The 3 original checkouts are unchanged; every other offer comes from the catalogue.
+  const service = Object.hasOwn(services, serviceId)
+    ? services[serviceId]
+    : buildCheckout(serviceId, searchParams.get('plan'));
 
   useEffect(() => {
     if (!service) {
-      navigate('/services');
+      navigate('/pricing', { replace: true });
     }
   }, [service, navigate]);
 
   useEffect(() => {
-    if (paymentStatus === 'success' && paymentDetails) {
-      savePaymentToDatabase();
-    }
+    if (paymentStatus !== 'success' || !paymentDetails) return;
+    // Best effort: the payment itself is already recorded by Razorpay.
+    pb.collection('payments')
+      .create(paymentDetails, { $autoCancel: false })
+      .catch((error) => console.error('Error saving payment:', error));
+    navigate(`/checkout/thank-you?offer=${encodeURIComponent(paymentDetails.serviceId)}`, {
+      replace: true,
+      state: { paymentId: paymentDetails.razorpayPaymentId }
+    });
+    resetPayment();
   }, [paymentStatus, paymentDetails]);
-
-  const savePaymentToDatabase = async () => {
-    try {
-      await pb.collection('payments').create(paymentDetails, { $autoCancel: false });
-      toast({
-        title: 'Payment successful!',
-        description: 'Your order has been confirmed. Check your email for details.',
-        variant: 'default'
-      });
-      setTimeout(() => {
-        navigate('/');
-        resetPayment();
-      }, 2000);
-    } catch (error) {
-      console.error('Error saving payment:', error);
-      toast({
-        title: 'Payment recorded',
-        description: 'Payment successful but there was an issue saving details. We will contact you via email.',
-        variant: 'default'
-      });
-    }
-  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -86,7 +77,7 @@ const CheckoutPage = () => {
     setIsProcessing(true);
 
     try {
-      await initiatePayment(serviceId, customerData.email, customerData.name);
+      await initiatePayment(service, customerData.email, customerData.name);
     } catch (error) {
       console.error('Checkout error:', error);
       toast({
@@ -99,44 +90,6 @@ const CheckoutPage = () => {
   };
 
   if (!service) return null;
-
-  if (paymentStatus === 'success') {
-    return (
-      <>
-        <SEO title="Payment Successful" description="Your Web2Sales payment was successful." noindex />
-        <div className="min-h-[80vh] flex items-center justify-center py-12 px-4">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="rounded-3xl border border-slate-200/70 bg-white p-10 shadow-[0_30px_80px_-50px_rgba(15,23,42,0.3)] max-w-md w-full text-center"
-          >
-            <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 mb-5">
-              <CheckCircle className="h-9 w-9" />
-            </div>
-            <h2 className="text-2xl font-bold text-slate-900 mb-2">Payment successful!</h2>
-            <p className="text-slate-600 mb-6 leading-relaxed">
-              Thank you for your purchase. We'll send you an email confirmation shortly with next steps.
-            </p>
-            <div className="rounded-2xl bg-slate-50 p-4 mb-6 text-left">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Order ID</p>
-              <p className="mt-1 font-mono text-sm font-semibold text-slate-900 break-all">
-                {paymentDetails?.razorpayPaymentId}
-              </p>
-            </div>
-            <Button
-              onClick={() => {
-                navigate('/');
-                resetPayment();
-              }}
-              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-6 rounded-full"
-            >
-              Back to home
-            </Button>
-          </motion.div>
-        </div>
-      </>
-    );
-  }
 
   if (paymentStatus === 'failed') {
     return (
@@ -180,12 +133,20 @@ const CheckoutPage = () => {
 
       <div className="py-12 lg:py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs
+            tone="light"
+            className="mb-4"
+            items={[
+              { name: 'Pricing', path: '/pricing' },
+              { name: service.name, path: checkoutPath(serviceId) }
+            ]}
+          />
           <Link
-            to="/services"
+            to="/pricing"
             className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-primary transition-colors mb-6"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to services
+            Back to pricing
           </Link>
 
           <div className="rounded-3xl border border-slate-200/70 bg-white shadow-[0_30px_80px_-50px_rgba(15,23,42,0.25)] overflow-hidden">
@@ -203,6 +164,56 @@ const CheckoutPage = () => {
               <div className="p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-slate-200/70 bg-slate-50/50">
                 <h2 className="text-lg font-bold text-slate-900 mb-5">Order summary</h2>
 
+                {service.plans && (
+                  <div className="mb-6 grid gap-3 sm:grid-cols-2" role="group" aria-label="Choose a plan">
+                    {service.plans.map((plan) => {
+                      const selected = plan.id === service.planId;
+                      return (
+                        <button
+                          key={plan.id}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => setSearchParams({ plan: plan.id }, { replace: true })}
+                          className={`rounded-2xl border p-4 text-left transition-colors ${
+                            selected
+                              ? 'border-primary bg-primary/5 ring-2 ring-primary/15'
+                              : 'border-slate-200 bg-white hover:border-primary/40'
+                          }`}
+                        >
+                          <span className="block text-sm font-bold text-slate-900">{plan.label}</span>
+                          <span className="mt-0.5 block text-xs text-slate-600">{plan.detail}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {service.dueNow && (
+                  <div className="rounded-2xl border border-slate-200/80 bg-white p-5 mb-4">
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Full price</p>
+                    <p className="mt-1 text-sm font-semibold text-slate-900">{service.priceText}, incl. GST</p>
+                    <p className="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Due today, incl. GST
+                    </p>
+                    {service.dueNow.map((row) => (
+                      <div key={row.label} className="flex justify-between gap-4 text-sm py-1">
+                        <span className="text-slate-600">{row.label}</span>
+                        <span className="font-semibold text-slate-900">₹{row.amount.toLocaleString()}</span>
+                      </div>
+                    ))}
+                    {service.dueLater.length > 0 && (
+                      <>
+                        <p className="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">Later</p>
+                        <ul className="mt-1 space-y-1 text-sm text-slate-600">
+                          {service.dueLater.map((line) => (
+                            <li key={line}>{line}</li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </div>
+                )}
+
                 <div className="rounded-2xl border border-slate-200/80 bg-white p-5 mb-6">
                   <div className="flex justify-between text-sm py-1">
                     <span className="text-slate-600">Base price</span>
@@ -214,7 +225,9 @@ const CheckoutPage = () => {
                   </div>
                   <div className="mt-3 pt-3 border-t border-slate-200">
                     <div className="flex justify-between items-baseline">
-                      <span className="text-base font-bold text-slate-900">Total</span>
+                      <span className="text-base font-bold text-slate-900">
+                        {service.dueNow ? 'Total today' : 'Total'}
+                      </span>
                       <span className="text-2xl font-bold text-primary">
                         ₹{service.total.toLocaleString()}
                       </span>
@@ -240,10 +253,10 @@ const CheckoutPage = () => {
                   </ul>
                 </div>
 
-                <div>
+                <div className={service.excludes.length ? '' : 'hidden'}>
                   <h3 className="flex items-center text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
                     <XCircle className="h-4 w-4 mr-2" />
-                    Not included
+                    {service.dueNow ? 'Paid separately' : 'Not included'}
                   </h3>
                   <ul className="space-y-2">
                     {service.excludes.map((item, idx) => (

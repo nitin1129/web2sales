@@ -1,0 +1,93 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Briefcase } from 'lucide-react';
+import SEO from '@/components/SEO.jsx';
+import { BookCallButton, FinalCta } from '@/components/Cta.jsx';
+import { DraftBadge, PageHero, Section } from '@/components/PageSections.jsx';
+import { CaseStudyCard } from '@/components/Proof.jsx';
+import { GROUPS, getService } from '@/data/services.js';
+import { CASE_STUDIES } from '@/data/work.js';
+import { SHOW_DRAFTS } from '@/lib/drafts.js';
+
+const groupsOf = (study) => study.services.map((s) => getService(s).group.slug);
+
+const industryOptions = [
+  ...new Map(CASE_STUDIES.map((c) => [c.industry, { value: c.industry, label: c.industryLabel }])).values()
+];
+const groupOptions = GROUPS.map((g) => ({ value: g.slug, label: g.name }));
+
+const Filter = ({ id, label, value, onChange, options }) => (
+  <div>
+    <label htmlFor={id} className="block text-sm font-semibold text-slate-700">
+      {label}
+    </label>
+    <select
+      id={id}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="mt-1.5 h-11 w-full rounded-full border border-slate-300 bg-white px-4 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary/40 sm:w-60"
+    >
+      <option value="all">All</option>
+      {options.map((o) => (
+        <option key={o.value} value={o.value}>
+          {o.label}
+        </option>
+      ))}
+    </select>
+  </div>
+);
+
+const WorkPage = () => {
+  const [industry, setIndustry] = useState('all');
+  const [group, setGroup] = useState('all');
+  const shown = CASE_STUDIES.filter(
+    (c) => (industry === 'all' || c.industry === industry) && (group === 'all' || groupsOf(c).includes(group))
+  );
+  const untagged = CASE_STUDIES.filter((c) => c.services.length === 0);
+
+  return (
+    <>
+      <SEO
+        title="Our Work: Client Projects | Web2Sales"
+        description="Work we’ve done for businesses like yours, including a urologist’s website in Ranchi and a bus operator’s booking site."
+        path="/work"
+      />
+      <PageHero eyebrow="Work" icon={Briefcase} title="Work we’ve done for businesses like yours." />
+
+      <Section>
+        {SHOW_DRAFTS && untagged.length > 0 && (
+          <DraftBadge>
+            Nitin to confirm the services delivered for {untagged.map((c) => c.client).join(', ')}, so the service filter
+            can find it
+          </DraftBadge>
+        )}
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row">
+          <Filter id="industry" label="Industry" value={industry} onChange={setIndustry} options={industryOptions} />
+          <Filter id="group" label="Service group" value={group} onChange={setGroup} options={groupOptions} />
+        </div>
+        <p className="sr-only" role="status">
+          {shown.length} projects shown
+        </p>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {shown.map((c) => (
+            <CaseStudyCard key={c.slug} slug={c.slug} />
+          ))}
+          <article className="flex h-full flex-col items-start justify-center rounded-3xl border-2 border-dashed border-primary/30 bg-primary/5 p-7">
+            <h3 className="text-xl font-bold text-slate-900">Your business could be next</h3>
+            <p className="mt-2 text-sm text-slate-600">Tell us what you want more of, and we’ll show you how to get there.</p>
+            <BookCallButton className="btn-primary mt-6 text-sm" />
+          </article>
+        </div>
+        <p className="mt-10">
+          <Link to="/work/testimonials" className="font-semibold text-primary hover:underline">
+            Read what our clients say
+          </Link>
+        </p>
+      </Section>
+
+      <FinalCta />
+    </>
+  );
+};
+
+export default WorkPage;

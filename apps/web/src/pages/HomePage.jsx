@@ -2,29 +2,56 @@ import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  ArrowRight,
-  CheckCircle,
-  TrendingUp,
-  Users,
-  Zap,
-  Target,
-  Sparkles,
-  ArrowUpRight,
-  Star,
-  ShieldCheck,
-  Gauge,
-  Search,
-  Rocket,
-  Wrench
-} from 'lucide-react';
-import { useAuth } from '@/contexts/AuthContext';
+import { ArrowRight, CheckCircle, TrendingUp, Zap, Sparkles, ShieldCheck, Gauge } from 'lucide-react';
 import Reveal from '@/components/Reveal.jsx';
 import StatCounter from '@/components/StatCounter.jsx';
 import Starfield from '@/components/Starfield.jsx';
+import PricingCard from '@/components/PricingCard.jsx';
+import { BookCallButton, FinalCta } from '@/components/Cta.jsx';
+import { Section, StepGrid } from '@/components/PageSections.jsx';
+import { CaseStudyCard, TestimonialCard } from '@/components/Proof.jsx';
+import { STARTER_IDS } from '@/data/offers.js';
+import { GROUPS, SERVICES, groupHref } from '@/data/services.js';
+import { CASE_STUDIES, TESTIMONIALS } from '@/data/work.js';
+import { ALL_INDUSTRIES } from '@/lib/tracks.js';
+
+const solutions = GROUPS;
+
+const stats = [
+  { stat: '100+', label: 'Websites Optimized' },
+  { stat: '3×', label: 'Average Conversion Increase' },
+  { stat: '24/7', label: 'Lead Generation Automation' }
+];
+
+const link = (slug, label) => ({ to: SERVICES[slug].href, label });
+const funnelSteps = [
+  {
+    title: 'Found on Google',
+    text: 'People nearby see you when they search.',
+    links: [
+      link('google-business-profile', 'Google Business Profile'),
+      link('seo-blog-writing', 'SEO'),
+      link('google-meta-ads', 'Ads')
+    ]
+  },
+  {
+    title: 'Enquiry',
+    text: 'Your site answers questions and collects details.',
+    links: [link('lead-generating-website', 'Website'), link('ai-chatbot', 'Chatbot')]
+  },
+  {
+    title: 'Booked',
+    text: 'They pick a slot and get reminders.',
+    links: [link('whatsapp-booking', 'WhatsApp booking')]
+  },
+  {
+    title: 'Review',
+    text: 'Happy customers bring the next ones.',
+    links: [link('review-management', 'Review management')]
+  }
+];
 
 const HomePage = () => {
-  const { services } = useAuth();
   const [activeSolution, setActiveSolution] = useState(0);
 
   const painPoints = [
@@ -32,16 +59,6 @@ const HomePage = () => {
       icon: TrendingUp,
       title: 'Low Conversion Rates',
       description: 'Your website gets traffic, but visitors leave without taking action. No inquiries, no sales.'
-    },
-    {
-      icon: Users,
-      title: 'Poor User Experience',
-      description: 'Confusing navigation, slow loading times, and unclear messaging drive potential customers away.'
-    },
-    {
-      icon: Target,
-      title: 'No Clear Call-to-Action',
-      description: "Visitors don't know what to do next. Your website lacks strategic CTAs that guide them to convert."
     },
     {
       icon: Zap,
@@ -60,79 +77,6 @@ const HomePage = () => {
     }
   ];
 
-  const solutions = [
-    {
-      icon: Users,
-      title: 'Get more leads',
-      tagline: 'Turn visitors into qualified prospects',
-      description:
-        'Most sites bleed traffic because there\'s no clear way for a buyer to raise their hand. We engineer the capture path end-to-end.',
-      bullets: [
-        'High-converting lead-capture forms',
-        'Strategic lead magnets and gated offers',
-        'Email + WhatsApp capture flows',
-        'Heatmap-driven CTA placement'
-      ],
-      cta: { label: 'Plan my lead engine', href: '/contact?action=schedule' }
-    },
-    {
-      icon: Target,
-      title: 'Improve conversion rate',
-      tagline: 'Same traffic, more customers',
-      description:
-        'You don\'t need more visitors — you need more of the ones you have to act. We strip friction at every step of the funnel.',
-      bullets: [
-        'Above-the-fold value prop rewrite',
-        'A/B-tested CTA hierarchy',
-        'Trust signals where they matter',
-        'Friction audits across the funnel'
-      ],
-      cta: { label: 'Audit my conversion path', href: '/services' }
-    },
-    {
-      icon: Search,
-      title: 'Rank on Google',
-      tagline: 'First-page rankings, not invisible',
-      description:
-        'Technical SEO baked in from day one — fast loads, clean structured data, content that earns positions and holds them.',
-      bullets: [
-        'Sub-second Core Web Vitals',
-        'Schema.org + sitemap done right',
-        'Keyword-targeted blog cadence',
-        'On-page SEO every page ships with'
-      ],
-      cta: { label: 'Get my SEO plan', href: '/services' }
-    },
-    {
-      icon: Rocket,
-      title: 'Launch a new website',
-      tagline: 'A site engineered to sell',
-      description:
-        'Skip the year-long redesign. We ship a fresh, conversion-tuned, SEO-ready site in weeks — designed to drive revenue, not just look pretty.',
-      bullets: [
-        'Conversion-focused information architecture',
-        'Custom design (no template bloat)',
-        'Built on owned code — no lock-in',
-        'Live in 4–6 weeks'
-      ],
-      cta: { label: 'Start a new site', href: '/services' }
-    },
-    {
-      icon: Wrench,
-      title: 'Fix existing website',
-      tagline: 'Rescue what isn\'t working',
-      description:
-        'You don\'t need to scrap everything. We audit, optimise, and rebuild only the parts dragging your numbers down — keeping what works.',
-      bullets: [
-        'Performance + UX audit',
-        'Page-by-page conversion fixes',
-        'Speed and SEO upgrades',
-        'No full rebuild required'
-      ],
-      cta: { label: 'Audit my site', href: '/services' }
-    }
-  ];
-
   const howItWorks = [
     {
       step: '01',
@@ -148,48 +92,6 @@ const HomePage = () => {
       step: '03',
       title: 'Drive Traffic & Convert',
       description: 'Through strategic SEO content and ongoing optimization, we drive qualified traffic that converts into paying customers.'
-    }
-  ];
-
-  const serviceCards = [
-    {
-      ...services.audit,
-      icon: TrendingUp,
-      benefit: "Discover exactly why your website isn't converting"
-    },
-    {
-      ...services.website,
-      icon: Target,
-      benefit: 'Get a professional website that generates leads 24/7'
-    },
-    {
-      ...services.seo,
-      icon: Zap,
-      benefit: 'Rank on Google and attract organic traffic consistently'
-    }
-  ];
-
-  const testimonials = [
-    {
-      quote:
-        "Within six weeks our qualified leads tripled. The new site finally does what a website should: sell for us, not just sit there.",
-      name: 'Priya Sharma',
-      role: 'Founder · ClearLedger',
-      rating: 5
-    },
-    {
-      quote:
-        "They rebuilt our landing page end-to-end. Page speed, copy, CTAs — everything. Our cost-per-lead dropped by 42%.",
-      name: 'Rahul Mehta',
-      role: 'Head of Growth · Northbound',
-      rating: 5
-    },
-    {
-      quote:
-        "The audit alone was worth 10× the price. Clear, specific, actionable. We knew exactly what to fix and why.",
-      name: 'Ananya Desai',
-      role: 'CEO · Loomwork Studio',
-      rating: 5
     }
   ];
 
@@ -263,12 +165,9 @@ const HomePage = () => {
                 transition={{ duration: 0.7, delay: 0.25 }}
                 className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
               >
-                <Link to="/services" className="btn-primary group">
-                  Start your project
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link to="/contact" className="btn-ghost-light">
-                  Book a free call
+                <BookCallButton />
+                <Link to="/pricing" className="btn-ghost-light">
+                  See pricing
                 </Link>
               </motion.div>
 
@@ -415,6 +314,18 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Trust strip */}
+      <section aria-label="Results" className="border-b border-slate-200/70 bg-white">
+        <dl className="max-w-7xl mx-auto grid gap-6 px-4 py-10 text-center sm:grid-cols-3 sm:px-6 lg:px-8">
+          {stats.map((item) => (
+            <div key={item.label} className="flex flex-col-reverse">
+              <dt className="mt-1 text-sm text-slate-600">{item.label}</dt>
+              <dd className="text-4xl font-bold text-primary">{item.stat}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* Pain Points Section */}
       <section className="py-20 lg:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -426,7 +337,7 @@ const HomePage = () => {
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {painPoints.map((point, index) => {
               const Icon = point.icon;
               return (
@@ -471,8 +382,7 @@ const HomePage = () => {
               Pick the outcome that <span className="text-primary">moves your business</span>.
             </h2>
             <p className="section-copy mt-4">
-              Whatever's stuck — leads, conversions, search rankings, or the site itself — we've
-              built a path to fix it. Click one to see how.
+              Choose the result you want. Each one shows the services that get you there.
             </p>
           </Reveal>
 
@@ -484,7 +394,7 @@ const HomePage = () => {
                 const isActive = activeSolution === index;
                 return (
                   <button
-                    key={solution.title}
+                    key={solution.slug}
                     type="button"
                     onClick={() => setActiveSolution(index)}
                     onMouseEnter={() => setActiveSolution(index)}
@@ -519,10 +429,10 @@ const HomePage = () => {
                             isActive ? 'text-primary' : 'text-slate-900'
                           }`}
                         >
-                          {solution.title}
+                          {solution.name}
                         </p>
                         <p className="mt-0.5 text-xs text-slate-500 truncate">
-                          {solution.tagline}
+                          {solution.promise}
                         </p>
                       </div>
                       <ArrowRight
@@ -562,49 +472,41 @@ const HomePage = () => {
                         })}
                       </span>
                       <span className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-                        {String(activeSolution + 1).padStart(2, '0')} ·{' '}
-                        {solutions[activeSolution].tagline}
+                        {solutions[activeSolution].services.length} services
                       </span>
                     </div>
 
                     <h3 className="mt-6 text-2xl md:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
-                      {solutions[activeSolution].title}.
+                      {solutions[activeSolution].name}.
                     </h3>
 
                     <p className="mt-4 text-slate-600 leading-relaxed">
-                      {solutions[activeSolution].description}
+                      {solutions[activeSolution].promise}
                     </p>
 
                     <ul className="mt-6 grid sm:grid-cols-2 gap-3">
-                      {solutions[activeSolution].bullets.map((bullet, i) => (
+                      {solutions[activeSolution].services.map((slug, i) => (
                         <motion.li
-                          key={bullet}
+                          key={slug}
                           initial={{ opacity: 0, x: -8 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ duration: 0.28, delay: 0.08 + i * 0.05 }}
                           className="flex items-start gap-2.5 text-sm text-slate-700"
                         >
                           <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
-                          <span>{bullet}</span>
+                          <Link to={SERVICES[slug].href} className="hover:text-primary hover:underline">
+                            {SERVICES[slug].name}
+                          </Link>
                         </motion.li>
                       ))}
                     </ul>
 
                     <div className="mt-8 flex flex-wrap items-center gap-3">
-                      <Link
-                        to={solutions[activeSolution].cta.href}
-                        className="btn-primary group"
-                      >
-                        {solutions[activeSolution].cta.label}
+                      <Link to={groupHref(solutions[activeSolution].slug)} className="btn-primary group">
+                        See {solutions[activeSolution].name} services
                         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                       </Link>
-                      <Link
-                        to="/services"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-primary transition-colors"
-                      >
-                        See full services
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
+                      <BookCallButton className="btn-secondary" />
                     </div>
                   </div>
                 </motion.div>
@@ -630,6 +532,82 @@ const HomePage = () => {
           </div>
         </div>
       </section>
+
+      {/* One partner for the whole funnel */}
+      <Section
+        eyebrow="Start to finish"
+        title="One partner for the whole funnel"
+        copy="From the first search to the five-star review, one team looks after every step."
+      >
+        <StepGrid steps={funnelSteps} />
+      </Section>
+
+      {/* Starter offers */}
+      <Section white eyebrow="Starter offers" title="Pick a place to start">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {[...STARTER_IDS, 'clinic-growth-package'].map((id) => (
+            <PricingCard key={id} offerId={id} learnMore />
+          ))}
+        </div>
+        <p className="mt-10">
+          <Link to="/pricing" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+            See all prices
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </p>
+      </Section>
+
+      {/* Industries */}
+      <Section eyebrow="Industries" title="Made for businesses like yours">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {ALL_INDUSTRIES.map((industry) => {
+            const Icon = industry.icon;
+            return (
+              <li key={industry.slug}>
+                <Link
+                  to={industry.href}
+                  className="flex h-full flex-col rounded-3xl border border-slate-200/70 bg-white p-6 card-hover"
+                >
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="mt-4 text-lg font-bold text-slate-900">{industry.label}</span>
+                  {industry.slug === 'healthcare' && (
+                    <span className="mt-1.5 w-fit rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                      Clinic Growth Package
+                    </span>
+                  )}
+                  <span className="mt-2 text-sm text-slate-600">{industry.tagline}.</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
+
+      {/* Proof */}
+      <Section
+        eyebrow="Proof it works"
+        title="Founders who stopped settling for pretty websites."
+        copy="Real teams, real revenue. Here's what they say after switching to a conversion-focused site."
+      >
+        <div className="grid gap-6 md:grid-cols-3">
+          {TESTIMONIALS.slice(0, 3).map((t) => (
+            <TestimonialCard key={t.name} testimonial={t} />
+          ))}
+        </div>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {CASE_STUDIES.slice(0, 2).map((c) => (
+            <CaseStudyCard key={c.slug} slug={c.slug} />
+          ))}
+        </div>
+        <p className="mt-10">
+          <Link to="/work" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+            See our work
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </p>
+      </Section>
 
       {/* How It Works Section */}
       <section className="py-20 lg:py-28 bg-white border-y border-slate-200/70">
@@ -669,111 +647,12 @@ const HomePage = () => {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Services Overview Section */}
-      <section className="py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
-            <div className="max-w-2xl">
-              <span className="eyebrow">What we offer</span>
-              <h2 className="section-heading mt-3">Our services</h2>
-              <p className="section-copy mt-4">Choose the solution that fits where your business is right now.</p>
-            </div>
-            <Link
-              to="/services"
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3 transition-all"
-            >
-              View all services
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <p className="mt-10 text-center">
+            <Link to="/process" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+              See the full process
+              <ArrowRight className="h-4 w-4" />
             </Link>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {serviceCards.map((service, index) => {
-              const Icon = service.icon;
-              return (
-                <motion.div
-                  key={service.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-80px' }}
-                  transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className="group relative flex flex-col rounded-3xl border border-slate-200/70 bg-white p-8 card-hover"
-                >
-                  <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/15 to-accent/15 text-primary ring-1 ring-primary/10">
-                    <Icon className="h-7 w-7" />
-                  </div>
-                  <h3 className="mt-6 text-xl font-bold text-slate-900">{service.name}</h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{service.benefit}</p>
-                  <div className="mt-6 flex items-baseline gap-2">
-                    <span className="text-3xl font-bold text-slate-900">
-                      ₹{service.total.toLocaleString()}
-                    </span>
-                    <span className="text-xs text-slate-500">incl. GST</span>
-                  </div>
-                  <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-400">
-                    {service.timeline}
-                  </p>
-                  <Link
-                    to={`/checkout/${service.id}`}
-                    className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-primary group-hover:-translate-y-0.5"
-                  >
-                    Learn more
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-20 lg:py-28 bg-white border-y border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-14">
-            <span className="eyebrow">Proof it works</span>
-            <h2 className="section-heading mt-3">Founders who stopped settling for pretty websites.</h2>
-            <p className="section-copy mt-4">
-              Real teams, real revenue. Here's what they say after switching to a conversion-focused site.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {testimonials.map((t, i) => (
-              <motion.figure
-                key={i}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="relative flex flex-col rounded-3xl border border-slate-200/70 bg-gradient-to-b from-white to-slate-50 p-8 shadow-[0_16px_40px_-30px_rgba(15,23,42,0.25)]"
-              >
-                <div className="flex items-center gap-0.5 text-amber-400">
-                  {[...Array(t.rating)].map((_, idx) => (
-                    <Star key={idx} className="h-4 w-4 fill-current" />
-                  ))}
-                </div>
-                <blockquote className="mt-5 flex-1 text-slate-800 leading-relaxed">
-                  <span className="text-primary/30 text-4xl leading-none font-serif absolute top-6 right-7 select-none">
-                    ”
-                  </span>
-                  {t.quote}
-                </blockquote>
-                <figcaption className="mt-6 flex items-center gap-3 pt-5 border-t border-slate-200/70">
-                  <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-accent text-white font-bold flex items-center justify-center">
-                    {t.name.split(' ').map((n) => n[0]).join('')}
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900">{t.name}</p>
-                    <p className="text-xs text-slate-500">{t.role}</p>
-                  </div>
-                </figcaption>
-              </motion.figure>
-            ))}
-          </div>
+          </p>
         </div>
       </section>
 
@@ -808,45 +687,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Trust / Final CTA Section */}
-      <section className="pb-24 lg:pb-32">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="dark-section rounded-[2.5rem] px-8 py-16 sm:px-12 lg:px-16">
-            <div className="text-center max-w-3xl mx-auto">
-              <span className="eyebrow-light">Results-driven growth</span>
-              <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
-                Trusted by businesses that want to <span className="text-gradient">grow faster</span>.
-              </h2>
-              <p className="mt-5 text-slate-300 leading-relaxed">
-                Real outcomes from teams who stopped settling for brochure websites.
-              </p>
-            </div>
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
-              {[
-                { stat: '100+', label: 'Websites Optimized' },
-                { stat: '3×', label: 'Average Conversion Increase' },
-                { stat: '24/7', label: 'Lead Generation Automation' }
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-3xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur-sm transition-all hover:bg-white/10 hover:-translate-y-1"
-                >
-                  <p className="text-5xl font-bold text-white">{item.stat}</p>
-                  <p className="mt-3 text-sm text-slate-300">{item.label}</p>
-                </div>
-              ))}
-            </div>
-            <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link to="/services" className="btn-primary">
-                Explore services <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-              <Link to="/contact" className="btn-ghost-light">
-                Talk to us
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <FinalCta title="Ready to turn your website into a sales machine?" />
     </>
   );
 };

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import {
   Newspaper,
   Video,
-  Mic,
+  BookOpen,
   Sparkles,
   ArrowRight,
   ArrowUpRight,
@@ -13,11 +13,7 @@ import {
 import SEO, { SITE_URL } from '@/components/SEO.jsx';
 import Starfield from '@/components/Starfield.jsx';
 import Reveal from '@/components/Reveal.jsx';
-import { ALL_RESOURCES } from '@/lib/tracks.js';
 
-// Articles come from the shared track config (so the admin's track dropdown
-// and these hub cards stay in sync). Plus a couple of fixed entries for the
-// special-case content types: the general blog and Videos / Webinars.
 const groups = [
   {
     title: 'Articles',
@@ -26,21 +22,21 @@ const groups = [
       {
         icon: Newspaper,
         title: 'Blog',
-        description: 'Playbooks, teardowns, and case studies. Updated weekly.',
+        description: 'Playbooks, teardowns, and how-tos. Updated weekly.',
         to: '/blogs',
         featured: true
       },
-      ...ALL_RESOURCES.map((t) => ({
-        icon: t.icon,
-        title: t.label,
-        description: t.tagline,
-        to: t.href
-      }))
+      {
+        icon: BookOpen,
+        title: 'Guides',
+        description: 'SEO guides and optimisation tips in one list, filtered by what you want to fix.',
+        to: '/resources/guides'
+      }
     ]
   },
   {
     title: 'Media',
-    description: 'Watch and listen — process walkthroughs and live sessions.',
+    description: 'Watch how we work.',
     items: [
       {
         icon: Video,
@@ -48,12 +44,6 @@ const groups = [
         description:
           'Short walkthroughs of how we audit, design, and deploy real client sites.',
         to: '/videos'
-      },
-      {
-        icon: Mic,
-        title: 'Webinars',
-        description: 'Live sessions on conversion design, SEO, and growth — Q&A included.',
-        to: '/webinars'
       }
     ]
   }
@@ -66,16 +56,16 @@ const ResourcesPage = () => {
     url: `${SITE_URL}/resources`,
     name: 'Resources — Web2Sales',
     description:
-      'Web2Sales resources: blog, SEO guides, optimisation tips, case studies, videos, and webinars.',
+      'Web2Sales resources: blog, SEO guides, optimisation tips, and videos.',
     publisher: { '@type': 'Organization', name: 'Web2Sales', url: SITE_URL }
   };
 
   return (
     <>
       <SEO
-        title="Resources — Blog, SEO Guides, Case Studies, Videos | Web2Sales"
-        description="Articles, SEO guides, optimisation tips, case studies, videos, and webinars from Web2Sales — India's website development and maintenance agency."
-        keywords="web2sales resources, website seo guides, conversion optimisation tips, web design case studies, web design videos, web design webinars"
+        title="Resources — Blog, SEO Guides, Videos | Web2Sales"
+        description="Articles, SEO guides, optimisation tips, and videos from Web2Sales — India's website development and maintenance agency."
+        keywords="web2sales resources, website seo guides, conversion optimisation tips, web design videos"
         path="/resources"
         jsonLd={jsonLd}
       />
@@ -106,7 +96,7 @@ const ResourcesPage = () => {
             transition={{ duration: 0.7, delay: 0.15 }}
             className="mt-6 text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed"
           >
-            Articles, downloads, and live sessions. Pick a category to dive into the feed.
+            Articles, guides, and videos. Pick a category to dive in.
           </motion.p>
         </div>
       </section>
@@ -182,7 +172,7 @@ const ResourcesPage = () => {
                 Be the first to read what's next.
               </h2>
               <p className="mt-4 text-white/80 leading-relaxed">
-                We'll email you when new guides, case studies, videos, and webinars go live —
+                We'll email you when new guides, articles, and videos go live —
                 roughly once a month, no spam.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">

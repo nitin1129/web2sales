@@ -9,7 +9,7 @@ const popularPages = [
   { path: '/services', label: 'Services', desc: 'Audit, build, and ongoing maintenance.' },
   { path: '/blogs', label: 'Blog', desc: 'Playbooks for converting websites.' },
   { path: '/about', label: 'About', desc: 'The team behind Web2Sales.' },
-  { path: '/contact?action=schedule', label: 'Schedule a meeting', desc: 'Book a 20-min call.' }
+  { path: '/contact?action=schedule', label: 'Book a free call', desc: 'Pick a time that suits you.' }
 ];
 
 const NotFoundPage = () => {

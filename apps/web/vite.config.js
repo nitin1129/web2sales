@@ -8,6 +8,7 @@ import iframeRouteRestorationPlugin from './plugins/vite-plugin-iframe-route-res
 import pocketbaseAuthPlugin from './plugins/vite-plugin-pocketbase-auth.js';
 
 import { readFileSync } from 'node:fs';
+import { redirectFor } from './src/lib/redirects.js';
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
 const allDeps = Object.keys(pkg.dependencies || {});
@@ -271,6 +272,33 @@ const addTransformIndexHtml = {
 	},
 };
 
+// Same 301s as public/.htaccess, so moved pages can be tested locally.
+const sendRedirects = (server) => {
+	server.middlewares.use((req, res, next) => {
+		const { pathname } = new URL(req.url, 'http://localhost');
+		const to = redirectFor(pathname);
+		if (!to) return next();
+		res.writeHead(301, { Location: to });
+		res.end();
+	});
+};
+const movedPages = {
+	name: 'moved-pages',
+	configureServer: sendRedirects,
+	configurePreviewServer: sendRedirects,
+};
+
+// Keep local development out of the live Google Analytics numbers.
+const stripAnalyticsInDev = {
+	name: 'strip-analytics-in-dev',
+	apply: 'serve',
+	transformIndexHtml: {
+		order: 'pre',
+		handler: (html) =>
+			html.replace(/<!-- Google tag \(gtag\.js\) -->[\s\S]*?<script>[\s\S]*?<\/script>/, ''),
+	},
+};
+
 console.warn = () => { };
 
 const logger = createLogger()
@@ -292,7 +320,9 @@ export default defineConfig({
 	plugins: [
 		...(isDev ? [inlineEditPlugin(), editModeDevPlugin(), selectionModePlugin(), iframeRouteRestorationPlugin(), pocketbaseAuthPlugin()] : []),
 		react(),
-		addTransformIndexHtml
+		addTransformIndexHtml,
+		stripAnalyticsInDev,
+		movedPages
 	],
 	server: {
 		port: 3000,

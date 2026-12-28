@@ -86,8 +86,9 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const initiatePayment = async (serviceId, customerEmail, customerName) => {
-    const service = services[serviceId];
+  // `item` is one of the 3 original service ids, or a checkout from buildCheckout().
+  const initiatePayment = async (item, customerEmail, customerName) => {
+    const service = typeof item === 'string' ? services[item] : item;
     if (!service) {
       throw new Error('Invalid service ID');
     }

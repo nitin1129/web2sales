@@ -14,7 +14,7 @@ const IndustriesPage = () => {
     url: `${SITE_URL}/industries`,
     name: 'Industries — Web2Sales',
     description:
-      'Web2Sales builds and maintains websites for D2C brands, healthcare, real estate, education, local businesses, and startups across India. Browse industry-specific articles.',
+      'Web2Sales builds and maintains websites for D2C brands, healthcare, real estate, education, local businesses, startups, and consultants across India.',
     publisher: { '@type': 'Organization', name: 'Web2Sales', url: SITE_URL }
   };
 
@@ -22,7 +22,7 @@ const IndustriesPage = () => {
     <>
       <SEO
         title="Industries — Web Design & Conversion Playbooks by Sector | Web2Sales"
-        description="Industry-specific articles from Web2Sales: D2C brands, healthcare, real estate, education, local businesses, and startups. Each section is a playbook of conversion + SEO insights for your sector."
+        description="What Web2Sales does for clinics, local businesses, D2C brands, real estate, education, startups, and consultants: common problems, services, prices, and guides for your sector."
         keywords="industry website india, d2c website, healthcare website, real estate website, school website, local business seo, startup website, web design by industry"
         path="/industries"
         jsonLd={jsonLd}
@@ -54,8 +54,8 @@ const IndustriesPage = () => {
             transition={{ duration: 0.7, delay: 0.15 }}
             className="mt-6 text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed"
           >
-            Six sectors we've worked with closely. Each card opens a feed of industry-specific
-            articles, audits, and conversion playbooks.
+            See what usually goes wrong for businesses like yours, what we do about it, and what it
+            costs.
           </motion.p>
         </div>
       </section>
@@ -84,7 +84,7 @@ const IndustriesPage = () => {
                         {ind.description}
                       </p>
                       <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2 transition-all">
-                        Browse {ind.label} articles
+                        See what we do
                         <ArrowRight className="h-4 w-4" />
                       </span>
                     </div>
@@ -114,7 +114,7 @@ const IndustriesPage = () => {
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link to="/contact?action=schedule" className="btn-primary group">
                   <CalendarClock className="mr-2 h-4 w-4" />
-                  Book a 20-min call
+                  Book a free call
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link to="/services" className="btn-secondary">

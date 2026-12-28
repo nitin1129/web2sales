@@ -31,6 +31,7 @@ import {
 } from '@/components/ui/dialog';
 import { useToast } from '@/components/ui/use-toast';
 import api, { resolveImageUrl } from '@/lib/apiClient';
+import { GROUPS } from '@/data/services.js';
 import { ALL_INDUSTRIES, ALL_RESOURCES } from '@/lib/tracks.js';
 
 const slugify = (str) =>
@@ -582,9 +583,18 @@ const AdminEditorPage = () => {
                     id="category"
                     value={form.category}
                     onChange={(e) => update('category', e.target.value)}
-                    placeholder="e.g. Conversion, SEO"
+                    placeholder="Leave as is, or pick a group"
+                    list="service-groups"
                     className="mt-1.5"
                   />
+                  <datalist id="service-groups">
+                    {GROUPS.map((g) => (
+                      <option key={g.slug} value={g.name} />
+                    ))}
+                  </datalist>
+                  <p className="mt-1.5 text-xs text-slate-500">
+                    The site works out the service group from the title. Pick a group here to override it.
+                  </p>
                 </div>
                 <div>
                   <Label htmlFor="author" className="text-sm font-semibold text-slate-700">

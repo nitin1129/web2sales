@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="GMDS Technologies">
+  <defs>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7a6cc4"/>
+      <stop offset="1" stop-color="#5a4d99"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ece8fb"/>
+    </linearGradient>
+  </defs>
+
+  <!-- brand badge -->
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#badge)"/>
+
+  <!-- stylized bird in flight -->
+  <g fill="url(#wing)">
+    <path d="M22 72
+             C 40 52, 56 52, 64 66
+             C 72 52, 88 52, 106 72
+             C 88 64, 76 66, 64 82
+             C 52 66, 40 64, 22 72 Z"/>
+    <!-- body / leading head -->
+    <circle cx="64" cy="74" r="6"/>
+    <!-- small upswept tail accent -->
+    <path d="M58 86 C 62 92, 66 92, 70 86 C 66 90, 62 90, 58 86 Z" opacity="0.85"/>
+  </g>
+</svg>

@@ -1,14 +1,10 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { WHATSAPP_DISPLAY, WHATSAPP_PHONE, whatsappUrl } from '@/lib/whatsapp.js';
 
-// Single source of truth for the WhatsApp number used across the site.
-// `wa.me` requires the international number with no '+' or spaces.
-export const WHATSAPP_PHONE = '918595113841';
-export const WHATSAPP_DISPLAY = '+91 85951 13841';
-export const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Hi Web2Sales — I'd like to chat about a website project."
-);
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${WHATSAPP_MESSAGE}`;
+export { WHATSAPP_DISPLAY, WHATSAPP_PHONE };
+export const WHATSAPP_URL = whatsappUrl('/contact');
 
 const WhatsAppIcon = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
@@ -17,13 +13,14 @@ const WhatsAppIcon = (props) => (
 );
 
 const WhatsAppButton = () => {
+  const { pathname, search } = useLocation();
   return (
     <a
-      href={WHATSAPP_URL}
+      href={whatsappUrl(pathname, search)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="group fixed bottom-6 right-6 z-50 outline-none"
+      className="wa-float group fixed bottom-6 right-6 z-50 outline-none"
     >
       {/* Pulse ring */}
       <span
