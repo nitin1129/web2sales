@@ -78,10 +78,9 @@ const PricingCard = ({ offerId, badge, highlight = false, learnMore = false, boo
         {learnMore && href && (
           <Link
             to={href}
-            aria-label={`Learn more about ${offer.name}`}
             className="text-sm font-semibold text-primary hover:underline"
           >
-            Learn more
+            Learn more<span className="sr-only"> about {offer.name}</span>
           </Link>
         )}
       </div>

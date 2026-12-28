@@ -1,11 +1,8 @@
 import fs from 'fs/promises';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { DATA_DIR } from '../env.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-export const DATA_DIR = path.resolve(__dirname, '../../data');
+export { DATA_DIR };
 export const BLOGS_FILE = path.join(DATA_DIR, 'blogs.json');
 export const IMAGES_DIR = path.join(DATA_DIR, 'images');
 

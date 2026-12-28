@@ -1,9 +1,11 @@
 import crypto from 'crypto';
 
-const DEFAULT_SECRET = 'change-me-in-env-ADMIN_SECRET';
+// Without ADMIN_SECRET, use a random one: logins end when the app restarts, but
+// nobody can forge one with a default that is written in the code.
+const FALLBACK_SECRET = crypto.randomBytes(32).toString('hex');
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 24;
 
-const getSecret = () => process.env.ADMIN_SECRET || DEFAULT_SECRET;
+const getSecret = () => process.env.ADMIN_SECRET || FALLBACK_SECRET;
 
 const b64url = (buf) =>
 	buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -39,7 +41,8 @@ export const verifyToken = (token) => {
 };
 
 export const verifyPassword = (provided) => {
-	const expected = process.env.ADMIN_PASSWORD || 'admin123';
+	const expected = process.env.ADMIN_PASSWORD;
+	if (!expected) return false; // no password set: admin login stays closed
 	const a = Buffer.from(String(provided || ''));
 	const b = Buffer.from(expected);
 	if (a.length !== b.length) return false;

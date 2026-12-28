@@ -6,7 +6,16 @@ The marketing site, blog, and admin panel for [Web2Sales](https://web2sales.in)
 by GMDS Technologies. Conversion-focused web design + development +
 maintenance for businesses across India.
 
-This repo is an **npm-workspace monorepo** with three apps:
+The website and the API run as **one Node.js app on one address**: Express serves
+the API under `/api` and the built website for everything else.
+
+```bash
+npm install
+npm run build   # build the website into dist/apps/web
+npm start       # website + API together on http://localhost:3001
+```
+
+This repo is an **npm-workspace monorepo** with three folders:
 
 | App | Stack | Port | Purpose |
 |---|---|---|---|
@@ -157,7 +166,22 @@ npm run lint          # eslint with --quiet
 
 ---
 
-## Deploying
+## Deploying as one app
+
+| Setting | Value |
+|---|---|
+| Node version | 20 or 22 |
+| Build command | `npm run build` |
+| Entry file | `apps/api/src/main.js` |
+| Environment variables | `ADMIN_PASSWORD`, `ADMIN_SECRET`, `DATA_DIR`, `SITE_URL` |
+
+Leave `VITE_API_URL` unset. Point `DATA_DIR` at a folder outside the app and copy
+the current `apps/api/data` into it **before** the first deployment: it holds the
+blog posts, uploaded images and partner registrations.
+
+The sections below describe running the two parts separately, which still works.
+
+## Deploying separately
 
 ### Frontend (`apps/web`)
 
