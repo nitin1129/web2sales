@@ -4,7 +4,7 @@ import { CheckCircle, ExternalLink } from 'lucide-react';
 import SEO from '@/components/SEO.jsx';
 import { BookCallButton, FinalCta } from '@/components/Cta.jsx';
 import { DraftBadge, PageHero, Section, ServiceCard } from '@/components/PageSections.jsx';
-import { TestimonialCard } from '@/components/Proof.jsx';
+import { SiteShot, TestimonialCard } from '@/components/Proof.jsx';
 import { getCaseStudy } from '@/data/work.js';
 import { SHOW_DRAFTS } from '@/lib/drafts.js';
 
@@ -39,6 +39,7 @@ const CaseStudyPage = () => {
         icon={study.icon}
         title={study.client}
         copy={`${study.subtitle}. ${study.summary}`}
+        visual={<SiteShot study={study} className="border-white/20 shadow-2xl" />}
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <BookCallButton label="Get the same for your business" />

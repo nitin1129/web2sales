@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle } from 'lucide-react';
 import SEO, { SITE_URL } from '@/components/SEO.jsx';
+import PaymentPanel from '@/components/PaymentPanel.jsx';
 import PricingCard from '@/components/PricingCard.jsx';
 import { BookCallButton, BuyNowButton, FinalCta, WhatsAppUsButton } from '@/components/Cta.jsx';
 import {
@@ -15,6 +16,7 @@ import {
 } from '@/components/PageSections.jsx';
 import { CaseStudyCard } from '@/components/Proof.jsx';
 import { serviceFaqs } from '@/data/faqs.js';
+import { ServiceTiles, ServiceVisual } from '@/components/ServiceVisual.jsx';
 import { getOffer, priceText } from '@/data/offers.js';
 import { getGroup, getService, groupHref } from '@/data/services.js';
 import { APPROVED_PROBLEMS, copyStatus } from '@/lib/drafts.js';
@@ -38,6 +40,7 @@ const GroupView = ({ group }) => {
         icon={group.icon}
         title={`${group.name}.`}
         copy={group.promise}
+        visual={<ServiceTiles slugs={group.services} />}
       >
         <div className="mt-9">
           <BookCallButton />
@@ -106,6 +109,7 @@ const ServiceView = ({ service }) => {
         icon={service.icon}
         title={service.name}
         copy={service.promise}
+        visual={<ServiceVisual slug={service.slug} />}
       >
         <p className="mt-5 max-w-3xl text-slate-300">
           <strong className="text-white">Who it’s for:</strong> {service.whoFor}
@@ -135,9 +139,9 @@ const ServiceView = ({ service }) => {
       )}
 
       <Section white eyebrow="What’s included" title="What you get">
-        <ul className="grid gap-x-10 gap-y-4 md:grid-cols-2">
+        <ul className="grid gap-4 md:grid-cols-2">
           {service.included.map((item) => (
-            <li key={item} className="flex items-start gap-3 text-slate-700">
+            <li key={item} className="flex items-start gap-3 rounded-2xl border border-slate-200/70 bg-slate-50/70 p-4 text-slate-800">
               <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-500" />
               <span>{item}</span>
             </li>
@@ -162,28 +166,27 @@ const ServiceView = ({ service }) => {
         )}
       </Section>
 
-      <Section eyebrow="How it works" title="From payment to results">
-        <StepGrid steps={service.steps} />
+      <Section tone="dark" eyebrow="How it works" title="From payment to results">
+        <StepGrid steps={service.steps} dark />
       </Section>
 
-      <Section white id="pricing" eyebrow="Pricing" title="What it costs">
-        <div className={`grid gap-6 ${offers.length > 1 ? 'md:grid-cols-2 max-w-4xl' : 'max-w-md'}`}>
+      <Section tone="tint" id="pricing" eyebrow="Pricing" title="What it costs">
+        <div className={`grid gap-6 ${offers.length > 1 ? 'md:grid-cols-2' : 'lg:grid-cols-[1fr_1.5fr]'}`}>
           {offers.map((o) => (
             <PricingCard key={o.id} offerId={o.id} />
           ))}
+          {offers.length === 1 && <PaymentPanel offerId={offers[0].id} />}
         </div>
       </Section>
 
       {service.caseStudy && (
         <Section eyebrow="Proof" title="See it on a real project">
-          <div className="max-w-xl">
-            <CaseStudyCard slug={service.caseStudy} />
-          </div>
+          <CaseStudyCard slug={service.caseStudy} wide />
         </Section>
       )}
 
       <Section white={Boolean(service.caseStudy)} eyebrow="Works best with" title="Goes well together">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {service.worksWith.map((slug) => (
             <ServiceCard key={slug} slug={slug} />
           ))}

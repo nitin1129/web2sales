@@ -68,7 +68,7 @@ const WorkPage = () => {
         <p className="sr-only" role="status">
           {shown.length} projects shown
         </p>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {shown.map((c) => (
             <CaseStudyCard key={c.slug} slug={c.slug} />
           ))}

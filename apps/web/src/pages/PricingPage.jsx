@@ -5,6 +5,7 @@ import SEO from '@/components/SEO.jsx';
 import PricingCard from '@/components/PricingCard.jsx';
 import { BookCallButton, FinalCta } from '@/components/Cta.jsx';
 import { Banner, FaqList, PageHero, Section } from '@/components/PageSections.jsx';
+import { ServiceTiles } from '@/components/ServiceVisual.jsx';
 import { PRICING_FAQS } from '@/data/faqs.js';
 import { BUNDLE_IDS, OFFERS, checkoutPath, getOffer, priceText, rupees, separatePriceText } from '@/data/offers.js';
 import { getService } from '@/data/services.js';
@@ -23,11 +24,24 @@ const MONTHLY = [
 ];
 const ONE_TIME = ['ai-chatbot', 'whatsapp-booking', 'logo', 'brand-kit', 'shopify-store'];
 
-const CardGrid = ({ ids, badges = {} }) => (
+const HelpTile = ({ className = '' }) => (
+  <div
+    className={`flex h-full flex-col items-start justify-center rounded-[1.75rem] border-2 border-dashed border-primary/30 bg-primary/5 p-8 ${className}`}
+  >
+    <h3 className="text-2xl font-bold text-slate-900">Not sure which one you need?</h3>
+    <p className="mt-2 max-w-md text-slate-600">
+      Tell us what you want more of. We’ll suggest the smallest plan that gets you there.
+    </p>
+    <BookCallButton className="btn-primary mt-6" />
+  </div>
+);
+
+const CardGrid = ({ ids, badges = {}, children }) => (
   <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {ids.map((id) => (
       <PricingCard key={id} offerId={id} badge={badges[id]} highlight={Boolean(badges[id])} />
     ))}
+    {children}
   </div>
 );
 
@@ -72,14 +86,38 @@ const PricingPage = () => (
       icon={Tag}
       title="Clear prices. Start small, add more when it works."
       copy="All prices include GST. Ad spend, WhatsApp message fees and software plans are paid by you at cost."
+      visual={<ServiceTiles />}
     />
 
-    <Section eyebrow="Start here" title="A small first step">
+    <nav aria-label="Price sections" className="sticky top-20 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+      <ul className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
+        {[
+          ['start', 'Start here'],
+          ['bundles', 'Bundles'],
+          ['monthly', 'Monthly plans'],
+          ['one-time', 'One-time setups'],
+          ['all', 'Full price list'],
+          ['questions', 'Questions']
+        ].map(([id, label]) => (
+          <li key={id}>
+            <a
+              href={`#${id}`}
+              className="block whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-primary/10 hover:text-primary"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <Section id="start" eyebrow="Start here" title="A small first step">
       <CardGrid ids={['audit', 'website', 'website-pro']} />
     </Section>
 
     <Section
-      white
+      id="bundles"
+      tone="tint"
       eyebrow="Bundles"
       title="Everything working together, for less"
       copy="Each bundle costs less than buying the same services one by one."
@@ -103,15 +141,19 @@ const PricingPage = () => (
       </Table>
     </Section>
 
-    <Section eyebrow="Monthly plans" title="Growth that runs every month">
-      <CardGrid ids={MONTHLY} />
+    <Section id="monthly" eyebrow="Monthly plans" title="Growth that runs every month">
+      <CardGrid ids={MONTHLY}>
+        <HelpTile className="lg:col-span-2" />
+      </CardGrid>
     </Section>
 
-    <Section white eyebrow="One-time setups" title="Set up once, use every day">
-      <CardGrid ids={ONE_TIME} />
+    <Section id="one-time" tone="tint" eyebrow="One-time setups" title="Set up once, use every day">
+      <CardGrid ids={ONE_TIME}>
+        <HelpTile />
+      </CardGrid>
     </Section>
 
-    <Section eyebrow="Full price list" title="Every service on one table">
+    <Section id="all" eyebrow="Full price list" title="Every service on one table">
       <Table head={['Service', 'Price, incl. GST', 'Delivery', '']}>
         {Object.values(OFFERS)
           .filter((o) => !o.bundle)
@@ -142,7 +184,7 @@ const PricingPage = () => (
       </div>
     </Section>
 
-    <Section white eyebrow="Questions" title="Before you buy">
+    <Section id="questions" white eyebrow="Questions" title="Before you buy">
       <FaqList items={PRICING_FAQS} />
       <p className="mt-10 text-center">
         <Link

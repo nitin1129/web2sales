@@ -4,8 +4,12 @@ import { ArrowUpRight, CheckCircle, HeartPulse } from 'lucide-react';
 import SEO, { SITE_URL } from '@/components/SEO.jsx';
 import { BookCallButton, BuyNowButton, FinalCta, WhatsAppUsButton } from '@/components/Cta.jsx';
 import { FaqList, PageHero, Section, StepGrid } from '@/components/PageSections.jsx';
+import PricingCard from '@/components/PricingCard.jsx';
 import { CaseStudyCard } from '@/components/Proof.jsx';
-import { getOffer, priceText, rupees, separatePriceText } from '@/data/offers.js';
+import { ClinicVisual } from '@/components/ServiceVisual.jsx';
+import { getOffer, priceText } from '@/data/offers.js';
+import { getService } from '@/data/services.js';
+import { toneOf } from '@/lib/tones.js';
 
 const PACKAGE = getOffer('clinic-growth-package');
 const AUDIT_LABEL = 'Book a free clinic audit';
@@ -26,10 +30,10 @@ const included = [
 ];
 
 const addOns = [
-  ['Social media and Reels', '/services/social-media-reels'],
-  ['Health tips newsletter', '/services/email-newsletters'],
-  ['AI chatbot', '/services/ai-chatbot'],
-  ['Google ads', '/services/google-meta-ads']
+  ['Social media and Reels', 'social-media-reels'],
+  ['Health tips newsletter', 'email-newsletters'],
+  ['AI chatbot', 'ai-chatbot'],
+  ['Google ads', 'google-meta-ads']
 ];
 
 const faqs = [
@@ -68,6 +72,7 @@ const ClinicsPage = () => (
       icon={HeartPulse}
       title="More patients from Google and WhatsApp, without hiring a marketing team."
       copy="For clinics in Ranchi: your website, Google listing, WhatsApp booking and reviews, set up and run for you."
+      visual={<ClinicVisual />}
     >
       <p className="mt-6 text-xl font-semibold text-white">{priceText(PACKAGE)}, incl. GST</p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -77,15 +82,15 @@ const ClinicsPage = () => (
       </div>
     </PageHero>
 
-    <Section eyebrow="The patient journey" title="From search to review, in 4 steps">
+    <Section tone="tint" eyebrow="The patient journey" title="From search to review, in 4 steps">
       <StepGrid steps={journey} />
     </Section>
 
     <Section white eyebrow="What’s included" title="Everything a clinic needs online">
       <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] items-start">
-        <ul className="space-y-5">
+        <ul className="space-y-4">
           {included.map(([name, text]) => (
-            <li key={name} className="flex items-start gap-3">
+            <li key={name} className="flex items-start gap-4 rounded-2xl border border-slate-200/70 bg-slate-50/70 p-5">
               <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-500" />
               <span className="text-slate-600">
                 <strong className="block text-slate-900">{name}</strong>
@@ -95,32 +100,7 @@ const ClinicsPage = () => (
           ))}
         </ul>
 
-        <div className="rounded-3xl border border-primary/40 bg-white p-8 ring-2 ring-primary/15">
-          <h3 className="text-xl font-bold text-slate-900">{PACKAGE.name}</h3>
-          <p className="mt-4 text-sm text-slate-500">
-            <s>Bought separately: {separatePriceText(PACKAGE)}</s>
-          </p>
-          <dl className="mt-4 grid grid-cols-2 gap-4">
-            <div>
-              <dt className="text-sm text-slate-500">Setup</dt>
-              <dd className="text-3xl font-bold text-slate-900">{rupees(PACKAGE.setup)}</dd>
-            </div>
-            <div>
-              <dt className="text-sm text-slate-500">Monthly</dt>
-              <dd className="text-3xl font-bold text-slate-900">{rupees(PACKAGE.monthly)}</dd>
-            </div>
-          </dl>
-          <p className="mt-3 text-sm text-slate-600">Incl. GST. {PACKAGE.minTerm}-month minimum.</p>
-          <p className="mt-2 text-sm text-slate-500">WhatsApp platform and Meta message fees are paid at cost.</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <BuyNowButton offerId={PACKAGE.id} name={PACKAGE.name} />
-            <BookCallButton
-              icon={false}
-              label={AUDIT_LABEL}
-              className="text-sm font-semibold text-slate-600 hover:text-primary"
-            />
-          </div>
-        </div>
+        <PricingCard offerId={PACKAGE.id} highlight bookLabel={AUDIT_LABEL} />
       </div>
     </Section>
 
@@ -130,24 +110,30 @@ const ClinicsPage = () => (
       copy="Add any of these to your package and pay 10% less than the listed monthly fee."
     >
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {addOns.map(([name, to]) => (
-          <li key={to}>
-            <Link
-              to={to}
-              className="flex h-full items-center justify-between gap-3 rounded-2xl border border-slate-200/70 bg-white p-5 font-semibold text-slate-900 card-hover hover:text-primary"
-            >
-              {name}
-              <ArrowUpRight className="h-4 w-4 flex-shrink-0 text-primary" />
-            </Link>
-          </li>
-        ))}
+        {addOns.map(([name, slug]) => {
+          const { icon: Icon, group, href } = getService(slug);
+          return (
+            <li key={slug}>
+              <Link
+                to={href}
+                className="flex h-full flex-col rounded-[1.75rem] border border-slate-200/80 bg-white p-6 card-hover"
+              >
+                <span className="flex items-center justify-between">
+                  <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${toneOf(group.slug).icon}`}>
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <ArrowUpRight className="h-5 w-5 text-slate-400" />
+                </span>
+                <span className="mt-5 text-lg font-bold text-slate-900">{name}</span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </Section>
 
     <Section white eyebrow="Proof" title="A doctor’s website we built in Ranchi">
-      <div className="max-w-xl">
-        <CaseStudyCard slug="dr-vishnu-pratap" />
-      </div>
+      <CaseStudyCard slug="dr-vishnu-pratap" wide />
     </Section>
 
     <Section eyebrow="Questions" title="What clinics ask us">

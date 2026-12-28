@@ -320,7 +320,7 @@ const HomePage = () => {
           {stats.map((item) => (
             <div key={item.label} className="flex flex-col-reverse">
               <dt className="mt-1 text-sm text-slate-600">{item.label}</dt>
-              <dd className="text-4xl font-bold text-primary">{item.stat}</dd>
+              <dd className="bg-gradient-to-br from-primary to-violet-400 bg-clip-text text-5xl font-bold text-transparent">{item.stat}</dd>
             </div>
           ))}
         </dl>
@@ -535,18 +535,25 @@ const HomePage = () => {
 
       {/* One partner for the whole funnel */}
       <Section
+        tone="dark"
         eyebrow="Start to finish"
         title="One partner for the whole funnel"
         copy="From the first search to the five-star review, one team looks after every step."
       >
-        <StepGrid steps={funnelSteps} />
+        <StepGrid steps={funnelSteps} dark />
       </Section>
 
       {/* Starter offers */}
-      <Section white eyebrow="Starter offers" title="Pick a place to start">
+      <Section tone="tint" eyebrow="Starter offers" title="Pick a place to start">
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {[...STARTER_IDS, 'clinic-growth-package'].map((id) => (
-            <PricingCard key={id} offerId={id} learnMore />
+            <PricingCard
+              key={id}
+              offerId={id}
+              learnMore
+              highlight={id === 'clinic-growth-package'}
+              badge={id === 'clinic-growth-package' ? 'For clinics' : undefined}
+            />
           ))}
         </div>
         <p className="mt-10">
@@ -562,22 +569,31 @@ const HomePage = () => {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {ALL_INDUSTRIES.map((industry) => {
             const Icon = industry.icon;
+            const lead = industry.slug === 'healthcare';
             return (
-              <li key={industry.slug}>
+              <li key={industry.slug} className={lead ? 'sm:col-span-2' : ''}>
                 <Link
                   to={industry.href}
-                  className="flex h-full flex-col rounded-3xl border border-slate-200/70 bg-white p-6 card-hover"
+                  className={`group flex h-full flex-col rounded-[1.75rem] p-7 transition-all duration-300 hover:-translate-y-1.5 ${
+                    lead
+                      ? 'dark-section shadow-[0_30px_70px_-35px_rgba(76,61,143,0.8)]'
+                      : 'border border-slate-200/80 bg-white shadow-[0_18px_50px_-38px_rgba(15,23,42,0.4)] hover:border-violet-300'
+                  }`}
                 >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span className="mt-4 text-lg font-bold text-slate-900">{industry.label}</span>
-                  {industry.slug === 'healthcare' && (
-                    <span className="mt-1.5 w-fit rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-white">
-                      Clinic Growth Package
+                  <span className="flex items-center justify-between gap-3">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-[#4b3d8f] text-white shadow-lg shadow-violet-900/25">
+                      <Icon className="h-6 w-6" />
                     </span>
-                  )}
-                  <span className="mt-2 text-sm text-slate-600">{industry.tagline}.</span>
+                    {lead && (
+                      <span className="rounded-full bg-amber-300 px-3 py-1 text-xs font-bold text-amber-950">
+                        Clinic Growth Package
+                      </span>
+                    )}
+                  </span>
+                  <span className={`mt-6 font-bold ${lead ? 'text-2xl text-white' : 'text-lg text-slate-900'}`}>
+                    {industry.label}
+                  </span>
+                  <span className={`mt-1.5 ${lead ? 'text-slate-300' : 'text-sm text-slate-600'}`}>{industry.tagline}.</span>
                 </Link>
               </li>
             );

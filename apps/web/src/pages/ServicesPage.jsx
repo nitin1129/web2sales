@@ -5,6 +5,8 @@ import SEO, { SITE_URL } from '@/components/SEO.jsx';
 import PricingCard from '@/components/PricingCard.jsx';
 import { BookCallButton, FinalCta } from '@/components/Cta.jsx';
 import { Banner, PageHero, Section } from '@/components/PageSections.jsx';
+import { ServiceTiles } from '@/components/ServiceVisual.jsx';
+import { toneOf } from '@/lib/tones.js';
 import { STARTER_IDS, getOffer, priceText } from '@/data/offers.js';
 import { GROUPS, SERVICES, groupHref } from '@/data/services.js';
 
@@ -40,6 +42,7 @@ const ServicesPage = () => (
       eyebrow="Our services"
       icon={Sparkles}
       title="Everything your business needs to get found, get enquiries and keep customers."
+      visual={<ServiceTiles />}
     >
       <div className="mt-9 flex flex-col gap-3 sm:flex-row">
         <BookCallButton />
@@ -51,19 +54,21 @@ const ServicesPage = () => (
       <div className="grid gap-6 md:grid-cols-2">
         {GROUPS.map((group) => {
           const Icon = group.icon;
+          const tone = toneOf(group.slug);
           return (
-            <article key={group.slug} className="flex h-full flex-col rounded-3xl border border-slate-200/70 bg-white p-8 card-hover">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-md shadow-primary/25">
-                <Icon className="h-6 w-6" />
+            <article key={group.slug} className={`relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white p-8 card-hover ${tone.hover}`}>
+              <span aria-hidden className={`absolute -right-16 -top-16 h-56 w-56 rounded-full blur-3xl ${tone.glow}`} />
+              <span className={`relative inline-flex h-16 w-16 items-center justify-center rounded-2xl ${tone.icon}`}>
+                <Icon className="h-8 w-8" />
               </span>
-              <h3 className="mt-5 text-2xl font-bold text-slate-900">{group.name}</h3>
-              <p className="mt-2 text-slate-600">{group.promise}</p>
-              <ul className="mt-5 flex-1 space-y-2 border-t border-slate-100 pt-5">
+              <h3 className="mt-6 text-3xl font-bold text-slate-900">{group.name}</h3>
+              <p className="mt-2 text-lg text-slate-600">{group.promise}</p>
+              <ul className="mt-6 flex flex-1 flex-wrap content-start gap-2">
                 {group.services.map((slug) => (
                   <li key={slug}>
                     <Link
                       to={SERVICES[slug].href}
-                      className="text-sm font-medium text-slate-700 hover:text-primary hover:underline"
+                      className={`inline-flex rounded-full px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-75 ${tone.soft}`}
                     >
                       {SERVICES[slug].name}
                     </Link>
@@ -83,7 +88,7 @@ const ServicesPage = () => (
       </div>
     </Section>
 
-    <Section white eyebrow="Starter offers" title="Three easy ways to begin">
+    <Section tone="tint" eyebrow="Starter offers" title="Three easy ways to begin">
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {STARTER_IDS.map((id) => (
           <PricingCard key={id} offerId={id} learnMore />

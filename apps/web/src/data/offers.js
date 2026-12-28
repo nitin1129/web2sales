@@ -307,6 +307,7 @@ export const OFFERS = {
     monthly: 9440,
     minTerm: 6,
     was: { setup: 35400, monthly: 12390 },
+    priceNote: 'WhatsApp platform and Meta message fees are paid at cost',
     delivery: '10 to 14 working days',
     includes: [
       'Standard website, up to 6 pages',

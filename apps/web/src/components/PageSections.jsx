@@ -1,54 +1,74 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, PencilLine } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, PencilLine, X } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs.jsx';
 import Starfield from '@/components/Starfield.jsx';
 import { BuyNowButton } from '@/components/Cta.jsx';
 import { getOffer, priceText } from '@/data/offers.js';
 import { getService } from '@/data/services.js';
+import { toneOf } from '@/lib/tones.js';
 
 // Building blocks shared by the pricing, service, industry and work pages.
 // They reuse the site's existing styles (page-hero, eyebrow, section-heading…).
 
-export const PageHero = ({ breadcrumb, eyebrow, icon: Icon, title, copy, children }) => (
+export const PageHero = ({ breadcrumb, eyebrow, icon: Icon, title, copy, visual, children }) => (
   <section className="page-hero relative">
     <Starfield density={0.7} />
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
-      {breadcrumb && <Breadcrumbs items={breadcrumb} className="mb-8" />}
-      {eyebrow && (
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-accent backdrop-blur-sm">
-          {Icon && <Icon className="h-3.5 w-3.5" />}
-          {eyebrow}
-        </span>
-      )}
-      <h1 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
-        {title}
-      </h1>
-      {copy && (
-        <p className="mt-6 text-lg md:text-xl text-slate-300 max-w-3xl leading-relaxed">{copy}</p>
-      )}
-      {children}
+    <div aria-hidden className="hero-grid !absolute inset-0 !z-0" />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 lg:pt-10 lg:pb-24">
+      {breadcrumb && <Breadcrumbs items={breadcrumb} />}
+      <div className={`mt-10 grid items-center gap-14 ${visual ? 'lg:grid-cols-[1.15fr_0.85fr]' : ''}`}>
+        <div className={visual ? '' : 'max-w-4xl'}>
+          {eyebrow && (
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
+              {Icon && <Icon className="h-3.5 w-3.5" />}
+              {eyebrow}
+            </span>
+          )}
+          <h1 className="mt-6 text-balance text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
+            {title}
+          </h1>
+          {copy && (
+            <p className="mt-6 text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed">{copy}</p>
+          )}
+          {children}
+        </div>
+        {visual && <div className="hidden sm:block">{visual}</div>}
+      </div>
     </div>
   </section>
 );
 
-export const Section = ({ id, eyebrow, title, copy, white = false, children }) => (
-  <section
-    id={id}
-    className={`py-16 lg:py-20 ${white ? 'bg-white border-y border-slate-200/70' : ''}`}
-  >
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {title && (
-        <div className="max-w-3xl mb-10">
-          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-          <h2 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-slate-900">{title}</h2>
-          {copy && <p className="section-copy mt-4">{copy}</p>}
-        </div>
-      )}
-      {children}
-    </div>
-  </section>
-);
+/** `tone`: plain, white (or the `white` shorthand), tint or dark. */
+export const Section = ({ id, eyebrow, title, copy, white = false, tone = white ? 'white' : 'plain', children }) => {
+  const dark = tone === 'dark';
+  const styles = {
+    plain: '',
+    white: 'bg-white border-y border-slate-200/70',
+    tint: 'bg-gradient-to-b from-[#f3effa] to-white border-y border-violet-100',
+    dark: 'dark-section'
+  };
+  return (
+    <section id={id} className={`relative scroll-mt-32 py-16 lg:py-24 ${styles[tone]}`}>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {title && (
+          <div className="mb-12 max-w-3xl">
+            {eyebrow && <span className={dark ? 'eyebrow-light' : 'eyebrow'}>{eyebrow}</span>}
+            <h2
+              className={`mt-3 text-balance text-3xl md:text-4xl lg:text-[2.75rem] lg:leading-[1.1] font-bold tracking-tight ${
+                dark ? 'text-white' : 'text-slate-900'
+              }`}
+            >
+              {title}
+            </h2>
+            {copy && <p className={`mt-4 text-lg leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{copy}</p>}
+          </div>
+        )}
+        {children}
+      </div>
+    </section>
+  );
+};
 
 /** Marks copy that still needs Nitin's approval. Never rendered on the live site. */
 export const DraftBadge = ({ children = 'Draft: needs Nitin’s approval, hidden on the live site' }) => (
@@ -91,25 +111,43 @@ export const FaqList = ({ items }) => (
   </div>
 );
 
-export const StepGrid = ({ steps }) => (
-  <ol className={`grid gap-5 sm:grid-cols-2 ${steps.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+/** Numbered steps joined by a line. Set `dark` on dark sections. */
+export const StepGrid = ({ steps, dark = false }) => (
+  <ol className={`relative grid gap-5 sm:grid-cols-2 ${steps.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+    <span
+      aria-hidden
+      className={`absolute left-[8%] right-[8%] top-[3.4rem] hidden h-0.5 lg:block bg-gradient-to-r ${
+        dark ? 'from-sky-400/60 via-violet-400/60 to-emerald-400/60' : 'from-sky-300 via-violet-400 to-emerald-300'
+      }`}
+    />
     {steps.map((step, i) => (
-      <li key={step.title} className="rounded-3xl border border-slate-200/70 bg-white p-6">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary font-bold text-primary-foreground">
+      <li
+        key={step.title}
+        className={`relative rounded-[1.75rem] p-7 transition-transform duration-300 hover:-translate-y-1 ${
+          dark
+            ? 'border border-white/10 bg-[#2a2150]/90 backdrop-blur-sm'
+            : 'border border-slate-200/80 bg-white shadow-[0_18px_50px_-38px_rgba(15,23,42,0.4)]'
+        }`}
+      >
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-[#4b3d8f] text-xl font-bold text-white shadow-lg shadow-violet-900/30">
           {i + 1}
         </span>
         {step.when && (
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary">{step.when}</p>
+          <p className={`mt-5 text-sm font-semibold ${dark ? 'text-accent' : 'text-primary'}`}>{step.when}</p>
         )}
-        <h3 className="mt-2 text-lg font-bold text-slate-900">{step.title}</h3>
-        <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{step.text}</p>
+        <h3 className={`${step.when ? 'mt-1' : 'mt-5'} text-xl font-bold ${dark ? 'text-white' : 'text-slate-900'}`}>
+          {step.title}
+        </h3>
+        <p className={`mt-2 leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{step.text}</p>
         {step.links && (
-          <ul className="mt-4 space-y-1.5">
+          <ul className="mt-5 flex flex-wrap gap-2">
             {step.links.map((link) => (
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold transition-colors ${
+                    dark ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-primary/10 text-primary hover:bg-primary/20'
+                  }`}
                 >
                   {link.label}
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -126,11 +164,15 @@ export const StepGrid = ({ steps }) => (
 export const ProblemGrid = ({ problems }) => (
   <ul className={`grid gap-5 sm:grid-cols-2 ${problems.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
     {problems.map((p) => (
-      <li key={p.title || p} className="rounded-3xl border border-slate-200/70 bg-white p-6">
-        {p.title && <h3 className="text-lg font-bold text-slate-900">{p.title}</h3>}
-        <p className={`text-slate-600 leading-relaxed ${p.title ? 'mt-1.5 text-sm' : ''}`}>
-          {p.text || p}
-        </p>
+      <li
+        key={p.title || p}
+        className="rounded-[1.75rem] border border-rose-100 bg-gradient-to-b from-rose-50 to-white p-7"
+      >
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-100 text-rose-600">
+          <X className="h-5 w-5" strokeWidth={2.5} />
+        </span>
+        {p.title && <h3 className="mt-5 text-lg font-bold text-slate-900">{p.title}</h3>}
+        <p className={`leading-relaxed text-slate-700 ${p.title ? 'mt-1.5' : 'mt-5 text-lg'}`}>{p.text || p}</p>
       </li>
     ))}
   </ul>
@@ -140,18 +182,22 @@ export const ProblemGrid = ({ problems }) => (
 export const ServiceCard = ({ slug, buy = false }) => {
   const service = getService(slug);
   const Icon = service.icon;
+  const tone = toneOf(service.group.slug);
   const offers = service.offers.map(getOffer);
   return (
-    <article className="group relative flex h-full flex-col rounded-3xl border border-slate-200/70 bg-white p-7 card-hover">
-      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15">
+    <article
+      className={`group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white p-7 shadow-[0_18px_50px_-38px_rgba(15,23,42,0.4)] transition-all duration-300 hover:-translate-y-1.5 ${tone.hover}`}
+    >
+      <span aria-hidden className={`absolute -right-14 -top-14 h-36 w-36 rounded-full blur-2xl ${tone.glow}`} />
+      <span className={`relative inline-flex h-14 w-14 items-center justify-center rounded-2xl ${tone.icon}`}>
         <Icon className="h-6 w-6" />
       </span>
-      <h3 className="mt-5 text-lg font-bold text-slate-900">
+      <h3 className="mt-6 text-xl font-bold leading-snug text-slate-900">
         <Link to={service.href} className="hover:text-primary transition-colors">
           {service.name}
         </Link>
       </h3>
-      <p className="mt-2 flex-1 text-sm text-slate-600 leading-relaxed">{service.promise}</p>
+      <p className="mt-2 flex-1 text-slate-600 leading-relaxed">{service.promise}</p>
       <ul className="mt-5 space-y-3 border-t border-slate-100 pt-4">
         {offers.map((offer) => (
           <li key={offer.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">

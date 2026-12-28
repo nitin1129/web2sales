@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SEO from '@/components/SEO.jsx';
 import PostList, { usePosts } from '@/components/PostList.jsx';
+import PaymentPanel from '@/components/PaymentPanel.jsx';
 import PricingCard from '@/components/PricingCard.jsx';
 import { BookCallButton, FinalCta, WhatsAppUsButton } from '@/components/Cta.jsx';
 import {
@@ -14,6 +15,7 @@ import {
   Section,
   ServiceCard
 } from '@/components/PageSections.jsx';
+import { ServiceTiles, ServiceVisual } from '@/components/ServiceVisual.jsx';
 import { CaseStudyCard } from '@/components/Proof.jsx';
 import { FAQ_CONTRACT, FAQ_GST, FAQ_START } from '@/data/faqs.js';
 import { GENERAL_HEADLINE, GENERAL_PROBLEMS, INDUSTRY_CONTENT } from '@/data/industries.js';
@@ -44,6 +46,7 @@ const HealthcareView = ({ track, breadcrumb }) => {
         icon={track.icon}
         title={`${track.label}.`}
         copy={track.description}
+        visual={<ServiceTiles slugs={['google-business-profile', 'lead-generating-website', 'whatsapp-booking', 'review-management']} />}
       />
       <Section>
         <Banner
@@ -83,6 +86,7 @@ const IndustryView = ({ track, content, breadcrumb }) => {
         icon={track.icon}
         title={adapted ? content.headline : GENERAL_HEADLINE}
         copy={`${track.tagline}.`}
+        visual={<ServiceVisual slug={content.services[0]} />}
       >
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <BookCallButton />
@@ -106,21 +110,21 @@ const IndustryView = ({ track, content, breadcrumb }) => {
       </Section>
 
       <Section
+        tone="tint"
         eyebrow={content.bundle ? 'The package' : 'Prices'}
         title={content.bundle ? 'Start with everything you need' : 'Start with one, add more later'}
       >
-        <div className={`grid gap-6 ${content.bundle ? 'max-w-md' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
+        <div className={`grid gap-6 ${content.bundle ? 'lg:grid-cols-[1fr_1.5fr]' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
           {offerIds.map((id) => (
             <PricingCard key={id} offerId={id} highlight={Boolean(content.bundle)} />
           ))}
+          {content.bundle && <PaymentPanel offerId={content.bundle} />}
         </div>
       </Section>
 
       {content.caseStudy && (
         <Section white eyebrow="Proof" title="A business like yours">
-          <div className="max-w-xl">
-            <CaseStudyCard slug={content.caseStudy} />
-          </div>
+          <CaseStudyCard slug={content.caseStudy} wide />
         </Section>
       )}
 

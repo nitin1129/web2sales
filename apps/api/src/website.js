@@ -29,7 +29,7 @@ export const website = () => {
 
 	// File names in /assets change with their content, so they can be kept for a year.
 	router.use('/assets', express.static(path.join(WEB_DIR, 'assets'), { maxAge: '1y', immutable: true, fallthrough: false }));
-	router.use(express.static(WEB_DIR, { index: false, maxAge: '1h' }));
+	router.use(express.static(WEB_DIR, { index: false, redirect: false, maxAge: '1h' }));
 
 	router.get(/.*/, (req, res, next) => {
 		// Unknown API addresses and missing files are real 404s, not pages.

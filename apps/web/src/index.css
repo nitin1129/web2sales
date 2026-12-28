@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+@keyframes w2sfloat {
+	50% {
+		transform: translateY(-10px);
+	}
+}
+
 @layer base {
 	:root {
 		/* Brand
@@ -150,6 +156,16 @@
 		content: '';
 		@apply absolute inset-x-0 top-0 h-[520px] pointer-events-none;
 		background: radial-gradient(ellipse at 50% 0%, rgba(99, 81, 254, 0.18), transparent 65%);
+	}
+
+	.hero-grid {
+		background-image:
+			linear-gradient(to right, rgba(217, 204, 229, 0.07) 1px, transparent 1px),
+			linear-gradient(to bottom, rgba(217, 204, 229, 0.07) 1px, transparent 1px);
+		background-size: 56px 56px;
+		mask-image: radial-gradient(ellipse at 70% 30%, black, transparent 70%);
+		-webkit-mask-image: radial-gradient(ellipse at 70% 30%, black, transparent 70%);
+		pointer-events: none;
 	}
 
 	.page-hero > * {
