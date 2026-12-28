@@ -3,19 +3,18 @@ import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, CheckCircle, TrendingUp, Zap, Sparkles, ShieldCheck, Gauge } from 'lucide-react';
-import Reveal from '@/components/Reveal.jsx';
 import StatCounter from '@/components/StatCounter.jsx';
 import Starfield from '@/components/Starfield.jsx';
 import PricingCard from '@/components/PricingCard.jsx';
-import { BookCallButton, FinalCta } from '@/components/Cta.jsx';
+import { BookCallButton, FinalCta, WhatsAppUsButton } from '@/components/Cta.jsx';
+import { ServiceVisual } from '@/components/ServiceVisual.jsx';
 import { Section, StepGrid } from '@/components/PageSections.jsx';
 import { CaseStudyCard, TestimonialCard } from '@/components/Proof.jsx';
 import { STARTER_IDS } from '@/data/offers.js';
 import { GROUPS, SERVICES, groupHref } from '@/data/services.js';
 import { CASE_STUDIES, TESTIMONIALS } from '@/data/work.js';
+import { toneOf } from '@/lib/tones.js';
 import { ALL_INDUSTRIES } from '@/lib/tracks.js';
-
-const solutions = GROUPS;
 
 const stats = [
   { stat: '100+', label: 'Websites Optimized' },
@@ -53,6 +52,7 @@ const funnelSteps = [
 
 const HomePage = () => {
   const [activeSolution, setActiveSolution] = useState(0);
+  const outcome = GROUPS[activeSolution];
 
   const painPoints = [
     {
@@ -79,19 +79,16 @@ const HomePage = () => {
 
   const howItWorks = [
     {
-      step: '01',
       title: 'Audit & Strategy',
-      description: 'We analyze your current website performance, identify conversion blockers, and create a strategic roadmap for improvement.'
+      text: 'We analyze your current website performance, identify conversion blockers, and create a strategic roadmap for improvement.'
     },
     {
-      step: '02',
       title: 'Optimize & Build',
-      description: 'We redesign your website with conversion-focused elements, lead capture forms, and SEO optimization to attract and convert visitors.'
+      text: 'We redesign your website with conversion-focused elements, lead capture forms, and SEO optimization to attract and convert visitors.'
     },
     {
-      step: '03',
       title: 'Drive Traffic & Convert',
-      description: 'Through strategic SEO content and ongoing optimization, we drive qualified traffic that converts into paying customers.'
+      text: 'Through strategic SEO content and ongoing optimization, we drive qualified traffic that converts into paying customers.'
     }
   ];
 
@@ -141,7 +138,7 @@ const HomePage = () => {
                 Websites that pay for themselves
               </motion.span>
               <motion.h1
-                initial={{ opacity: 0, y: 24 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.05 }}
                 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl leading-[1.05]"
@@ -150,7 +147,7 @@ const HomePage = () => {
                 <span className="text-gradient">website</span>.
               </motion.h1>
               <motion.p
-                initial={{ opacity: 0, y: 24 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.15 }}
                 className="mt-6 max-w-xl text-lg leading-8 text-slate-300"
@@ -326,210 +323,126 @@ const HomePage = () => {
         </dl>
       </section>
 
-      {/* Pain Points Section */}
-      <section className="py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl mb-14">
+      {/* The problem */}
+      <section className="py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto grid gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
+          <div className="lg:sticky lg:top-32 lg:self-start">
             <span className="eyebrow">The problem</span>
-            <h2 className="section-heading mt-3">Why most websites don't generate business</h2>
-            <p className="section-copy mt-4">
+            <h2 className="section-heading mt-3 text-balance">Why most websites don't generate business</h2>
+            <p className="section-copy mt-5">
               These critical mistakes are quietly costing you customers and revenue every single day.
             </p>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Link to="/services/website-audit" className="btn-secondary mt-8">
+              Find out what yours is missing
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </div>
+          <ul className="grid gap-5 sm:grid-cols-2">
             {painPoints.map((point, index) => {
               const Icon = point.icon;
               return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-80px' }}
-                  transition={{ duration: 0.5, delay: index * 0.06 }}
-                  className="group relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-7 card-hover"
+                <li
+                  key={point.title}
+                  className={`rounded-[1.75rem] border border-rose-100 bg-gradient-to-br from-rose-50 via-white to-white p-7 shadow-[0_18px_50px_-38px_rgba(190,18,60,0.5)] transition-transform duration-300 hover:-translate-y-1.5 ${
+                    index % 2 ? 'sm:translate-y-8 sm:hover:translate-y-6' : ''
+                  }`}
                 >
-                  <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-primary/5 transition-all duration-500 group-hover:scale-150 group-hover:bg-primary/10" />
-                  <div className="relative">
-                    <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <h3 className="mt-5 text-lg font-bold text-slate-900">{point.title}</h3>
-                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">{point.description}</p>
-                  </div>
-                </motion.div>
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 text-white shadow-lg shadow-rose-500/25">
+                    <Icon className="h-7 w-7" />
+                  </span>
+                  <h3 className="mt-6 text-xl font-bold text-slate-900">{point.title}</h3>
+                  <p className="mt-2 leading-relaxed text-slate-600">{point.description}</p>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* Solutions Section — interactive tabs */}
-      <section className="relative py-20 lg:py-28 bg-white border-y border-slate-200/70 overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-primary/5 blur-[120px]"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-primary/5 blur-[120px]"
-        />
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl mb-14">
+      {/* Pick your outcome */}
+      <section className="border-y border-violet-100 bg-gradient-to-b from-[#f3effa] to-white py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
             <span className="eyebrow">Solutions</span>
-            <h2 className="section-heading mt-3">
+            <h2 className="section-heading mt-3 text-balance">
               Pick the outcome that <span className="text-primary">moves your business</span>.
             </h2>
-            <p className="section-copy mt-4">
+            <p className="mt-5 text-lg text-slate-600">
               Choose the result you want. Each one shows the services that get you there.
             </p>
-          </Reveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 lg:gap-8 items-start">
-            {/* Left rail — clickable tabs */}
-            <Reveal className="space-y-3 lg:col-span-2" delay={0.05}>
-              {solutions.map((solution, index) => {
-                const Icon = solution.icon;
-                const isActive = activeSolution === index;
-                return (
-                  <button
-                    key={solution.slug}
-                    type="button"
-                    onClick={() => setActiveSolution(index)}
-                    onMouseEnter={() => setActiveSolution(index)}
-                    aria-selected={isActive}
-                    role="tab"
-                    className={`group relative w-full overflow-hidden rounded-2xl border p-4 sm:p-5 text-left transition-all duration-300 ${
-                      isActive
-                        ? 'border-primary/50 bg-primary/5 ring-2 ring-primary/15 shadow-[0_20px_40px_-22px_rgba(98,85,164,0.45)]'
-                        : 'border-slate-200/70 bg-white hover:border-primary/30 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-20px_rgba(15,23,42,0.15)]'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="solution-active-indicator"
-                        className="absolute inset-y-0 left-0 w-[3px] rounded-r-full bg-primary"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      />
-                    )}
-                    <div className="flex items-center gap-4">
-                      <span
-                        className={`inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${
-                          isActive
-                            ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25'
-                            : 'bg-primary/10 text-primary group-hover:bg-primary/15'
-                        }`}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <div className="flex-1 min-w-0">
-                        <p
-                          className={`text-sm sm:text-base font-bold transition-colors ${
-                            isActive ? 'text-primary' : 'text-slate-900'
-                          }`}
-                        >
-                          {solution.name}
-                        </p>
-                        <p className="mt-0.5 text-xs text-slate-500 truncate">
-                          {solution.promise}
-                        </p>
-                      </div>
-                      <ArrowRight
-                        className={`h-4 w-4 flex-shrink-0 transition-all duration-300 ${
-                          isActive
-                            ? 'text-primary translate-x-0 opacity-100'
-                            : 'text-slate-300 -translate-x-1 opacity-0 group-hover:opacity-60 group-hover:translate-x-0'
-                        }`}
-                      />
-                    </div>
-                  </button>
-                );
-              })}
-            </Reveal>
-
-            {/* Right panel — animated detail */}
-            <div className="lg:col-span-3">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeSolution}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.32, ease: 'easeOut' }}
-                  className="relative overflow-hidden rounded-3xl border-2 border-primary/15 bg-white p-8 md:p-10 ring-1 ring-primary/5 shadow-[0_30px_60px_-25px_rgba(98,85,164,0.35),0_8px_24px_-12px_rgba(15,23,42,0.12)]"
-                >
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl"
-                  />
-
-                  <div className="relative">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/30">
-                        {React.createElement(solutions[activeSolution].icon, {
-                          className: 'h-7 w-7'
-                        })}
-                      </span>
-                      <span className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-                        {solutions[activeSolution].services.length} services
-                      </span>
-                    </div>
-
-                    <h3 className="mt-6 text-2xl md:text-3xl font-bold tracking-tight text-slate-900 leading-tight">
-                      {solutions[activeSolution].name}.
-                    </h3>
-
-                    <p className="mt-4 text-slate-600 leading-relaxed">
-                      {solutions[activeSolution].promise}
-                    </p>
-
-                    <ul className="mt-6 grid sm:grid-cols-2 gap-3">
-                      {solutions[activeSolution].services.map((slug, i) => (
-                        <motion.li
-                          key={slug}
-                          initial={{ opacity: 0, x: -8 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ duration: 0.28, delay: 0.08 + i * 0.05 }}
-                          className="flex items-start gap-2.5 text-sm text-slate-700"
-                        >
-                          <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
-                          <Link to={SERVICES[slug].href} className="hover:text-primary hover:underline">
-                            {SERVICES[slug].name}
-                          </Link>
-                        </motion.li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-8 flex flex-wrap items-center gap-3">
-                      <Link to={groupHref(solutions[activeSolution].slug)} className="btn-primary group">
-                        See {solutions[activeSolution].name} services
-                        <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </Link>
-                      <BookCallButton className="btn-secondary" />
-                    </div>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Dots indicator (mobile-only flair) */}
-              <div className="mt-5 flex justify-center gap-1.5 lg:hidden">
-                {solutions.map((_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setActiveSolution(i)}
-                    aria-label={`Show solution ${i + 1}`}
-                    className={`h-1.5 rounded-full transition-all ${
-                      activeSolution === i
-                        ? 'w-8 bg-primary'
-                        : 'w-1.5 bg-slate-300 hover:bg-slate-400'
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
           </div>
+
+          <div role="tablist" aria-label="Outcomes" className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {GROUPS.map((group, index) => {
+              const Icon = group.icon;
+              const active = activeSolution === index;
+              return (
+                <button
+                  key={group.slug}
+                  type="button"
+                  role="tab"
+                  id={`tab-${group.slug}`}
+                  aria-selected={active}
+                  aria-controls="outcome-panel"
+                  onClick={() => setActiveSolution(index)}
+                  className={`flex flex-col items-start gap-3 rounded-2xl border p-4 text-left transition-all duration-300 sm:flex-row sm:items-center ${
+                    active
+                      ? 'border-transparent bg-white shadow-[0_20px_45px_-25px_rgba(76,61,143,0.6)] ring-2 ring-primary'
+                      : 'border-slate-200 bg-white/60 hover:bg-white hover:shadow-lg'
+                  }`}
+                >
+                  <span className={`inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl ${toneOf(group.slug).icon}`}>
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="font-bold text-slate-900">{group.name}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={outcome.slug}
+              id="outcome-panel"
+              role="tabpanel"
+              aria-labelledby={`tab-${outcome.slug}`}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.22 }}
+              className="dark-section mt-6 rounded-[2.25rem] shadow-[0_50px_100px_-50px_rgba(76,61,143,0.9)]"
+            >
+              <div className="grid items-center gap-12 p-7 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:p-14">
+                <div>
+                  <h3 className="text-3xl font-bold tracking-tight md:text-4xl">{outcome.name}.</h3>
+                  <p className="mt-4 text-lg text-slate-300">{outcome.promise}</p>
+                  <ul className="mt-8 space-y-3">
+                    {outcome.services.map((slug) => (
+                      <li key={slug}>
+                        <Link
+                          to={SERVICES[slug].href}
+                          className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 font-semibold transition-colors hover:bg-white/15"
+                        >
+                          <CheckCircle className="h-5 w-5 flex-shrink-0 text-emerald-300" />
+                          {SERVICES[slug].name}
+                          <ArrowRight className="ml-auto h-4 w-4 flex-shrink-0 opacity-50 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <Link to={groupHref(outcome.slug)} className="btn-primary">
+                      See {outcome.name} services
+                    </Link>
+                    <BookCallButton className="btn-ghost-light" />
+                  </div>
+                </div>
+                <div className="hidden lg:block">
+                  <ServiceVisual slug={outcome.services[0]} />
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </section>
 
@@ -625,79 +538,49 @@ const HomePage = () => {
         </p>
       </Section>
 
-      {/* How It Works Section */}
-      <section className="py-20 lg:py-28 bg-white border-y border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="text-center mb-14">
-            <span className="eyebrow">The method</span>
-            <h2 className="section-heading mt-3">How Web2Sales works</h2>
-            <p className="section-copy mt-4 mx-auto text-center">
-              Our proven 3-step system turns your website into a lead-generating machine.
-            </p>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative">
-            <div
-              aria-hidden
-              className="hidden md:block absolute top-14 left-[16%] right-[16%] h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent"
-            />
-            {howItWorks.map((step, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="relative rounded-3xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50 p-8 shadow-[0_16px_40px_-30px_rgba(15,23,42,0.25)]"
-              >
-                <div className="flex items-center justify-between mb-6">
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-xl font-bold text-primary-foreground shadow-lg shadow-primary/25">
-                    {step.step}
-                  </span>
-                  {index < howItWorks.length - 1 && (
-                    <ArrowRight className="hidden md:block h-5 w-5 text-slate-300" />
-                  )}
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">{step.title}</h3>
-                <p className="text-slate-600 leading-relaxed text-sm">{step.description}</p>
-              </motion.div>
-            ))}
-          </div>
-          <p className="mt-10 text-center">
-            <Link to="/process" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
-              See the full process
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </p>
-        </div>
-      </section>
+      {/* How we work */}
+      <Section
+        tone="tint"
+        eyebrow="The method"
+        title="How Web2Sales works"
+        copy="Our proven 3-step system turns your website into a lead-generating machine."
+      >
+        <StepGrid steps={howItWorks} />
+        <p className="mt-10">
+          <Link to="/process" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+            See the full process
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </p>
+      </Section>
 
       {/* FAQ */}
-      <section className="py-20 lg:py-28">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
+      <section className="py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto grid gap-10 px-4 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 lg:px-8">
+          <div>
             <span className="eyebrow">Frequently asked</span>
             <h2 className="section-heading mt-3">Answers before you ask.</h2>
+            <p className="mt-5 text-lg text-slate-600">Can’t find yours? Message us and we’ll reply on WhatsApp.</p>
+            <WhatsAppUsButton className="btn-secondary mt-7" />
           </div>
-
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="space-y-4">
             {faqs.map((f, i) => (
-              <motion.details
-                key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.5, delay: i * 0.06 }}
-                className="group rounded-3xl border border-slate-200/70 bg-white p-6 shadow-[0_16px_40px_-30px_rgba(15,23,42,0.2)] open:border-primary/30 transition-colors"
+              <details
+                key={f.q}
+                open={i === 0}
+                className="group rounded-[1.5rem] border border-slate-200/80 bg-white p-6 shadow-[0_18px_50px_-40px_rgba(15,23,42,0.4)] open:border-violet-300"
               >
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
-                  <span className="text-base font-semibold text-slate-900">{f.q}</span>
-                  <span className="flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-300 text-slate-500 text-lg leading-none transition-all group-open:bg-primary group-open:text-white group-open:border-primary group-open:rotate-45">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold text-slate-900">
+                  {f.q}
+                  <span
+                    aria-hidden
+                    className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-xl leading-none text-primary transition-all group-open:rotate-45 group-open:bg-primary group-open:text-white"
+                  >
                     +
                   </span>
                 </summary>
-                <p className="mt-4 text-sm text-slate-600 leading-relaxed">{f.a}</p>
-              </motion.details>
+                <p className="mt-4 max-w-2xl leading-relaxed text-slate-600">{f.a}</p>
+              </details>
             ))}
           </div>
         </div>

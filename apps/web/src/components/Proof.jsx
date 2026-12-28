@@ -70,20 +70,23 @@ export const CaseStudyCard = ({ slug, wide = false }) => {
 };
 
 export const TestimonialCard = ({ testimonial: t }) => (
-  <figure className="relative flex h-full flex-col rounded-3xl border border-slate-200/70 bg-gradient-to-b from-white to-slate-50 p-8 shadow-[0_16px_40px_-30px_rgba(15,23,42,0.25)]">
+  <figure className="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-white p-8 shadow-[0_18px_50px_-38px_rgba(76,61,143,0.6)] transition-transform duration-300 hover:-translate-y-1.5">
+    <span aria-hidden className="absolute -top-3 right-6 select-none font-serif text-[8rem] leading-none text-violet-200/70">
+      ”
+    </span>
     <div className="flex items-center gap-0.5 text-amber-400" role="img" aria-label={`${t.rating} out of 5 stars`}>
       {[...Array(t.rating)].map((_, i) => (
         <Star key={i} className="h-4 w-4 fill-current" />
       ))}
     </div>
-    <blockquote className="mt-5 flex-1 text-slate-800 leading-relaxed">{t.quote}</blockquote>
+    <blockquote className="relative mt-6 flex-1 text-lg text-slate-800 leading-relaxed">{t.quote}</blockquote>
     <figcaption className="mt-6 flex items-center gap-3 pt-5 border-t border-slate-200/70">
       {t.photo ? (
         <img src={t.photo} alt="" className="h-10 w-10 rounded-full object-cover" loading="lazy" />
       ) : (
         <span
           aria-hidden
-          className="h-10 w-10 rounded-full bg-gradient-to-br from-primary to-accent text-white font-bold flex items-center justify-center"
+          className="h-12 w-12 rounded-full bg-gradient-to-br from-violet-500 to-[#4b3d8f] text-white font-bold flex items-center justify-center"
         >
           {t.name.split(' ').map((n) => n[0]).join('')}
         </span>
