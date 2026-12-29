@@ -73,8 +73,8 @@ const WorkPage = () => {
             <CaseStudyCard key={c.slug} slug={c.slug} />
           ))}
           <article
-            className={`relative flex flex-col items-start justify-between gap-6 rounded-[1.75rem] border-2 border-dashed border-primary/30 bg-primary/5 p-8 lg:p-10 ${
-              shown.length % 2 === 0 ? 'md:col-span-2 md:flex-row md:items-center' : 'justify-center'
+            className={`relative flex flex-col gap-6 rounded-[1.75rem] border-2 border-dashed border-primary/30 bg-primary/5 p-8 lg:p-10 ${
+              shown.length % 2 === 0 ? 'items-start justify-between md:col-span-2 md:flex-row md:items-center' : 'items-center justify-center text-center'
             }`}
           >
             <div>

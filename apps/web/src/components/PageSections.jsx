@@ -16,7 +16,7 @@ export const PageHero = ({ breadcrumb, eyebrow, icon: Icon, title, copy, visual,
     <Starfield density={0.7} />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex min-h-[26rem] flex-col justify-center py-12 lg:min-h-[34rem] lg:py-16">
       {breadcrumb && <Breadcrumbs items={breadcrumb} />}
-      <div className={`${breadcrumb ? 'mt-8' : ''} grid items-center gap-14 ${visual ? 'lg:grid-cols-[1.15fr_0.85fr]' : ''}`}>
+      <div className={`grid items-center gap-14 ${visual ? 'lg:grid-cols-[1.15fr_0.85fr]' : ''}`}>
         <div className={visual ? '' : 'mx-auto max-w-4xl text-center'}>
           {eyebrow && (
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent backdrop-blur-sm">

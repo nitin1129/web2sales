@@ -5,7 +5,6 @@ import { Calendar, Clock, ArrowLeft, User, ArrowRight } from 'lucide-react';
 import api, { resolveImageUrl } from '@/lib/apiClient';
 import SEO, { SITE_URL } from '@/components/SEO.jsx';
 import Starfield from '@/components/Starfield.jsx';
-import Breadcrumbs from '@/components/Breadcrumbs.jsx';
 import { postService } from '@/lib/postTopics.js';
 
 const calculateReadTime = (content) => {
@@ -145,15 +144,6 @@ const BlogDetailPage = () => {
         <section className="page-hero relative">
           <Starfield density={0.6} />
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-            <Breadcrumbs
-              jsonLd={false}
-              className="mb-8"
-              items={[
-                { name: 'Blog', path: '/blogs' },
-                { name: blog.title, path: postPath }
-              ]}
-            />
-
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-accent mb-5">
               {service.group.name}
             </span>

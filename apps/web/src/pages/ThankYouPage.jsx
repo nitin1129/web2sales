@@ -2,7 +2,6 @@ import React from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { CheckCircle } from 'lucide-react';
 import SEO from '@/components/SEO.jsx';
-import Breadcrumbs from '@/components/Breadcrumbs.jsx';
 import { WhatsAppUsButton } from '@/components/Cta.jsx';
 import { getOffer } from '@/data/offers.js';
 import { WHATSAPP_DISPLAY } from '@/lib/whatsapp.js';
@@ -18,15 +17,6 @@ const ThankYouPage = () => {
     <>
       <SEO title="Thank you" description="Send your payment screenshot to start your service." path="/checkout/thank-you" noindex />
       <div className="max-w-xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
-        <Breadcrumbs
-          tone="light"
-          jsonLd={false}
-          className="mb-6"
-          items={[
-            { name: 'Pricing', path: '/pricing' },
-            { name: 'Thank you', path: '/checkout/thank-you' }
-          ]}
-        />
         <div className="rounded-3xl border border-slate-200/70 bg-white p-8 md:p-10 text-center shadow-[0_30px_80px_-50px_rgba(15,23,42,0.3)]">
           <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
             <CheckCircle className="h-9 w-9" />

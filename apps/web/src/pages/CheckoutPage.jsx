@@ -10,7 +10,6 @@ import { useToast } from '@/components/ui/use-toast';
 import { useAuth } from '@/contexts/AuthContext';
 import pb from '@/lib/pocketbaseClient';
 import SEO from '@/components/SEO.jsx';
-import Breadcrumbs from '@/components/Breadcrumbs.jsx';
 import { buildCheckout, checkoutPath } from '@/data/offers.js';
 
 const CheckoutPage = () => {
@@ -133,14 +132,6 @@ const CheckoutPage = () => {
 
       <div className="py-12 lg:py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs
-            tone="light"
-            className="mb-4"
-            items={[
-              { name: 'Pricing', path: '/pricing' },
-              { name: service.name, path: checkoutPath(serviceId) }
-            ]}
-          />
           <Link
             to="/pricing"
             className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-primary transition-colors mb-6"
