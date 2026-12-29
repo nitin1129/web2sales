@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Clock, HeartPulse, Layers, Store } from 'lucide-react';
+import { Check, ChevronDown, Clock, HeartPulse, Layers, Store } from 'lucide-react';
 import { BookCallButton, BuyNowButton } from '@/components/Cta.jsx';
 import { getOffer, priceText, rupees, separatePriceText } from '@/data/offers.js';
 import { getService } from '@/data/services.js';
@@ -19,12 +19,26 @@ const priceParts = (o) => {
   return { main: o.monthly, unit: 'a month', extra: o.setup ? `+ ${rupees(o.setup)} setup` : null };
 };
 
+/** The inclusions list; folded behind "What's included" on compact cards. */
+const Included = ({ compact, children }) =>
+  compact ? (
+    <details className="group/inc mt-4 flex-1">
+      <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline">
+        What’s included
+        <ChevronDown className="h-4 w-4 transition-transform group-open/inc:rotate-180" />
+      </summary>
+      <ul className="space-y-2.5 pt-3">{children}</ul>
+    </details>
+  ) : (
+    <ul className="mt-5 flex-1 space-y-3">{children}</ul>
+  );
+
 /**
  * One offer: name, promise, price incl. GST, delivery, 3 to 5 inclusions and a
  * Buy now button. Used on /pricing, service pages, the home page and the
  * clinic page, so a price only ever changes in data/offers.js.
  */
-const PricingCard = ({ offerId, badge, highlight = false, learnMore = false, bookLabel }) => {
+const PricingCard = ({ offerId, badge, highlight = false, learnMore = false, compact = false, bookLabel }) => {
   const offer = getOffer(offerId);
   if (!offer) return null;
 
@@ -96,7 +110,7 @@ const PricingCard = ({ offerId, badge, highlight = false, learnMore = false, boo
         {offer.delivery}
       </p>
 
-      <ul className="mt-5 flex-1 space-y-3">
+      <Included compact={compact}>
         {offer.includes.map((item) => (
           <li key={item} className={`flex items-start gap-3 text-sm ${dark ? 'text-slate-100' : 'text-slate-700'}`}>
             <span
@@ -109,7 +123,7 @@ const PricingCard = ({ offerId, badge, highlight = false, learnMore = false, boo
             {item}
           </li>
         ))}
-      </ul>
+      </Included>
 
       <BuyNowButton
         offerId={offerId}

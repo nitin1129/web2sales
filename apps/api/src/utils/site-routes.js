@@ -49,6 +49,7 @@ export const PUBLIC_ROUTES = [
 	{ path: '/work', changefreq: 'monthly', priority: '0.8' },
 	{ path: '/work/dr-vishnu-pratap', changefreq: 'monthly', priority: '0.7' },
 	{ path: '/work/shri-jai-balaji', changefreq: 'monthly', priority: '0.7' },
+	{ path: '/work/suppai', changefreq: 'monthly', priority: '0.6' },
 	{ path: '/work/testimonials', changefreq: 'monthly', priority: '0.7' },
 	{ path: '/process', changefreq: 'monthly', priority: '0.7' },
 	{ path: '/resources', changefreq: 'weekly', priority: '0.7' },

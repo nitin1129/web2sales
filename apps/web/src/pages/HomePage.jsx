@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -10,20 +10,23 @@ import { BookCallButton, FinalCta, WhatsAppUsButton } from '@/components/Cta.jsx
 import { Tilt } from '@/components/Motion.jsx';
 import { ServiceVisual } from '@/components/ServiceVisual.jsx';
 import { Section, StepGrid } from '@/components/PageSections.jsx';
-import { CaseStudyCard, TestimonialCard } from '@/components/Proof.jsx';
+import { CaseStudyThumb, TestimonialCard } from '@/components/Proof.jsx';
 import { STARTER_IDS } from '@/data/offers.js';
 import { GROUPS, SERVICES, groupHref } from '@/data/services.js';
 import { CASE_STUDIES, TESTIMONIALS } from '@/data/work.js';
 import { toneOf } from '@/lib/tones.js';
 import { ALL_INDUSTRIES } from '@/lib/tracks.js';
 
-// Loaded separately, so it doesn't slow the first screen.
-const PlanBuilder = lazy(() => import('@/components/PlanBuilder.jsx'));
-
 const stats = [
   { to: 100, suffix: '+', label: 'Websites Optimized' },
   { to: 3, suffix: '×', label: 'Average Conversion Increase' },
   { stat: '24/7', label: 'Lead Generation Automation' }
+];
+
+const method = [
+  { title: 'Audit & Strategy', text: 'We find what blocks your enquiries and plan the fix.' },
+  { title: 'Optimize & Build', text: 'We redesign for conversion, lead capture and SEO.' },
+  { title: 'Drive Traffic & Convert', text: 'SEO content and steady improvements bring paying customers.' }
 ];
 
 const link = (slug, label) => ({ to: SERVICES[slug].href, label });
@@ -81,21 +84,6 @@ const HomePage = () => {
     }
   ];
 
-  const howItWorks = [
-    {
-      title: 'Audit & Strategy',
-      text: 'We analyze your current website performance, identify conversion blockers, and create a strategic roadmap for improvement.'
-    },
-    {
-      title: 'Optimize & Build',
-      text: 'We redesign your website with conversion-focused elements, lead capture forms, and SEO optimization to attract and convert visitors.'
-    },
-    {
-      title: 'Drive Traffic & Convert',
-      text: 'Through strategic SEO content and ongoing optimization, we drive qualified traffic that converts into paying customers.'
-    }
-  ];
-
   const faqs = [
     {
       q: 'How long does a typical website project take?',
@@ -116,7 +104,7 @@ const HomePage = () => {
   ];
 
   return (
-    <>
+    <div className="home-tight">
       <Helmet>
         <title>Web2Sales — Turn Your Website Into a 24×7 Sales Machine | GMDS Technologies</title>
         <meta
@@ -129,7 +117,7 @@ const HomePage = () => {
       <section className="page-hero relative">
         <Starfield />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] items-center">
             <div>
               <motion.span
@@ -317,7 +305,7 @@ const HomePage = () => {
 
       {/* Trust strip */}
       <section aria-label="Results" className="border-b border-slate-200/70 bg-white">
-        <dl className="max-w-7xl mx-auto grid gap-6 px-4 py-10 text-center sm:grid-cols-3 sm:px-6 lg:px-8">
+        <dl className="max-w-7xl mx-auto grid gap-6 px-4 py-7 text-center sm:grid-cols-3 sm:px-6 lg:px-8">
           {stats.map((item) => (
             <div key={item.label} className="flex flex-col-reverse">
               <dt className="mt-1 text-sm text-slate-600">{item.label}</dt>
@@ -340,35 +328,28 @@ const HomePage = () => {
       </section>
 
       {/* The problem */}
-      <section className="py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto grid gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
-          <div className="lg:sticky lg:top-32 lg:self-start">
+      <section className="py-14 lg:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
             <span className="eyebrow">The problem</span>
-            <h2 className="section-heading mt-3 text-balance">Why most websites don't generate business</h2>
-            <p className="section-copy mt-5">
-              These critical mistakes are quietly costing you customers and revenue every single day.
-            </p>
-            <Link to="/services/website-audit" className="btn-secondary mt-8">
-              Find out what yours is missing
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
+            <h2 className="mt-3 text-balance text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+              Why most websites don't generate business
+            </h2>
           </div>
-          <ul className="grid gap-5 sm:grid-cols-2">
-            {painPoints.map((point, index) => {
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {painPoints.map((point) => {
               const Icon = point.icon;
               return (
                 <li
                   key={point.title}
                   data-spot
-                  className={`relative rounded-[1.75rem] border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-white p-7 shadow-[0_18px_50px_-38px_rgba(190,18,60,0.5)] transition-transform duration-300 hover:-translate-y-1.5 ${
-                    index % 2 ? 'sm:translate-y-8 sm:hover:translate-y-6' : ''
-                  }`}
+                  className="relative rounded-3xl border border-violet-100 bg-white p-6 transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-violet-500 text-white shadow-lg shadow-violet-500/25">
-                    <Icon className="h-7 w-7" />
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Icon className="h-5 w-5" />
                   </span>
-                  <h3 className="mt-6 text-xl font-bold text-slate-900">{point.title}</h3>
-                  <p className="mt-2 leading-relaxed text-slate-600">{point.description}</p>
+                  <h3 className="mt-4 text-lg font-bold text-slate-900">{point.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{point.description}</p>
                 </li>
               );
             })}
@@ -389,7 +370,7 @@ const HomePage = () => {
             </p>
           </div>
 
-          <div role="tablist" aria-label="Outcomes" className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div role="tablist" aria-label="Outcomes" className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {GROUPS.map((group, index) => {
               const Icon = group.icon;
               const active = activeSolution === index;
@@ -436,7 +417,7 @@ const HomePage = () => {
               transition={{ duration: 0.22 }}
               className="dark-section mt-6 rounded-[2.25rem] shadow-[0_50px_100px_-50px_rgba(76,61,143,0.9)]"
             >
-              <div className="grid items-center gap-12 p-7 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:p-14">
+              <div className="grid items-center gap-10 p-7 sm:p-9 lg:grid-cols-[1.1fr_0.9fr]">
                 <div>
                   <h3 className="text-3xl font-bold tracking-tight md:text-4xl">{outcome.name}.</h3>
                   <p className="mt-4 text-lg text-slate-300">{outcome.promise}</p>
@@ -488,16 +469,17 @@ const HomePage = () => {
               key={id}
               offerId={id}
               learnMore
+              compact
               highlight={id === 'clinic-growth-package'}
               badge={id === 'clinic-growth-package' ? 'For clinics' : undefined}
             />
           ))}
         </div>
-        <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <a href="#plan" className="btn-primary">
+        <p className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Link to="/pricing#builder" className="btn-primary">
             Build your own plan
             <ArrowRight className="ml-2 h-4 w-4" />
-          </a>
+          </Link>
           <Link to="/pricing" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
             See all prices
             <ArrowRight className="h-4 w-4" />
@@ -505,17 +487,6 @@ const HomePage = () => {
         </p>
       </Section>
 
-      {/* Interactive plan builder */}
-      <Section
-        id="plan"
-        eyebrow="Build your plan"
-        title="Tap what you need. See the price."
-        copy="Mix any services and watch the total change. If a bundle is cheaper, we’ll tell you."
-      >
-        <Suspense fallback={<div className="min-h-[40rem]" />}>
-          <PlanBuilder />
-        </Suspense>
-      </Section>
       {/* Industries */}
       <Section eyebrow="Industries" title="Made for businesses like yours">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -526,7 +497,7 @@ const HomePage = () => {
               <li key={industry.slug} className={lead ? 'sm:col-span-2' : ''}>
                 <Link
                   to={industry.href}
-                  className={`group flex h-full flex-col rounded-[1.75rem] p-7 transition-all duration-300 hover:-translate-y-1.5 ${
+                  className={`group flex h-full flex-col rounded-3xl p-5 transition-all duration-300 hover:-translate-y-1 ${
                     lead
                       ? 'dark-section shadow-[0_30px_70px_-35px_rgba(76,61,143,0.8)]'
                       : 'border border-slate-200/80 bg-white shadow-[0_18px_50px_-38px_rgba(15,23,42,0.4)] hover:border-violet-300'
@@ -542,7 +513,7 @@ const HomePage = () => {
                       </span>
                     )}
                   </span>
-                  <span className={`mt-6 font-bold ${lead ? 'text-2xl text-white' : 'text-lg text-slate-900'}`}>
+                  <span className={`mt-4 font-bold ${lead ? 'text-xl text-white' : 'text-lg text-slate-900'}`}>
                     {industry.label}
                   </span>
                   <span className={`mt-1.5 ${lead ? 'text-slate-300' : 'text-sm text-slate-600'}`}>{industry.tagline}.</span>
@@ -566,7 +537,7 @@ const HomePage = () => {
         </div>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           {CASE_STUDIES.slice(0, 2).map((c) => (
-            <CaseStudyCard key={c.slug} slug={c.slug} />
+            <CaseStudyThumb key={c.slug} slug={c.slug} />
           ))}
         </div>
         <p className="mt-10">
@@ -578,20 +549,30 @@ const HomePage = () => {
       </Section>
 
       {/* How we work */}
-      <Section
-        tone="tint"
-        eyebrow="The method"
-        title="How Web2Sales works"
-        copy="Our proven 3-step system turns your website into a lead-generating machine."
-      >
-        <StepGrid steps={howItWorks} />
-        <p className="mt-10">
-          <Link to="/process" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
-            See the full process
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </p>
-      </Section>
+      <section className="border-y border-violet-100 bg-gradient-to-b from-[#f3effa] to-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-3xl font-bold tracking-tight text-slate-900">How Web2Sales works</h2>
+            <Link to="/process" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+              See the full process
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <ol className="mt-7 grid gap-4 md:grid-cols-3">
+            {method.map((step, i) => (
+              <li key={step.title} className="flex items-start gap-4 rounded-3xl border border-slate-200/80 bg-white p-5">
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary font-bold text-white">
+                  {i + 1}
+                </span>
+                <span>
+                  <span className="block font-bold text-slate-900">{step.title}</span>
+                  <span className="mt-0.5 block text-sm text-slate-600">{step.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
       {/* FAQ */}
       <section className="py-16 lg:py-24">
@@ -603,10 +584,9 @@ const HomePage = () => {
             <WhatsAppUsButton className="btn-secondary mt-7" />
           </div>
           <div className="space-y-4">
-            {faqs.map((f, i) => (
+            {faqs.map((f) => (
               <details
                 key={f.q}
-                open={i === 0}
                 className="group rounded-[1.5rem] border border-slate-200/80 bg-white p-6 shadow-[0_18px_50px_-40px_rgba(15,23,42,0.4)] open:border-violet-300"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold text-slate-900">
@@ -626,7 +606,7 @@ const HomePage = () => {
       </section>
 
       <FinalCta title="Ready to turn your website into a sales machine?" />
-    </>
+    </div>
   );
 };
 

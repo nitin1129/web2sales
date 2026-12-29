@@ -43,7 +43,7 @@ const WorkPage = () => {
   const shown = CASE_STUDIES.filter(
     (c) => (industry === 'all' || c.industry === industry) && (group === 'all' || groupsOf(c).includes(group))
   );
-  const untagged = CASE_STUDIES.filter((c) => c.services.length === 0);
+  const untagged = CASE_STUDIES.filter((c) => c.services.length === 0 && !c.ownProduct);
 
   return (
     <>
@@ -52,7 +52,7 @@ const WorkPage = () => {
         description="Work we’ve done for businesses like yours, including a urologist’s website in Ranchi and a bus operator’s booking site."
         path="/work"
       />
-      <PageHero eyebrow="Work" icon={Briefcase} title="Work we’ve done for businesses like yours." />
+      <PageHero eyebrow="Work" icon={Briefcase} title="Work we’ve done for businesses like yours." copy="This is just a small part of it. Call us to see more projects like yours." />
 
       <Section>
         {SHOW_DRAFTS && untagged.length > 0 && (
@@ -79,7 +79,11 @@ const WorkPage = () => {
           >
             <div>
               <h3 className="text-2xl font-bold text-slate-900">Your business could be next</h3>
-              <p className="mt-2 text-slate-600">Tell us what you want more of, and we’ll show you how to get there.</p>
+              <p className="mt-2 text-slate-600">There’s more work than we can show here. Call us on{' '}
+                <a href="tel:+918595113841" className="font-semibold text-primary hover:underline">
+                  +91 85951 13841
+                </a>{' '}
+                or book a free call, and we’ll walk you through projects like yours.</p>
             </div>
             <BookCallButton className="btn-primary flex-shrink-0" />
           </article>

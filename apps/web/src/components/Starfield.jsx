@@ -1,79 +1,47 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 /**
- * Rising starfield for dark hero sections. Drops absolutely positioned dots
- * that drift bottom → top with a twinkle. Drop it as a direct child of any
- * `.page-hero` section; pointer-events are off so it never blocks clicks.
+ * Stars that rise from bottom to top behind the dark banners. Drop it as a
+ * direct child of a `.page-hero` section. Moved by CSS (see .star in index.css),
+ * so it stays smooth and costs next to nothing; pointer events are off.
  *
  * Inline `position: absolute` overrides the `.page-hero > * { position: relative }`
  * rule in index.css so the layer covers the full hero.
  */
-const STAR_PRESET = [
-  { left: '4%', size: 2, duration: 18, delay: 0, color: 'bg-white' },
-  { left: '11%', size: 3, duration: 14, delay: 3, color: 'bg-accent' },
-  { left: '17%', size: 1.5, duration: 22, delay: 6, color: 'bg-white' },
-  { left: '24%', size: 2.5, duration: 16, delay: 1, color: 'bg-white' },
-  { left: '31%', size: 4, duration: 20, delay: 4, color: 'bg-accent' },
-  { left: '38%', size: 1.5, duration: 13, delay: 8, color: 'bg-white' },
-  { left: '46%', size: 3, duration: 17, delay: 2, color: 'bg-white' },
-  { left: '53%', size: 2, duration: 19, delay: 5, color: 'bg-accent' },
-  { left: '61%', size: 1.5, duration: 15, delay: 9, color: 'bg-white' },
-  { left: '68%', size: 3.5, duration: 21, delay: 0.5, color: 'bg-white' },
-  { left: '75%', size: 2, duration: 14, delay: 3.5, color: 'bg-accent' },
-  { left: '82%', size: 1.5, duration: 18, delay: 7, color: 'bg-white' },
-  { left: '89%', size: 3, duration: 16, delay: 2.5, color: 'bg-white' },
-  { left: '95%', size: 2, duration: 20, delay: 5.5, color: 'bg-accent' }
-];
+// Fixed "random" spread, so every visit looks the same.
+const STARS = Array.from({ length: 48 }, (_, i) => {
+  const spread = (n) => ((i + 1) * n) % 1;
+  const duration = 11 + spread(0.4142) * 13;
+  return {
+    left: `${(spread(0.618) * 100).toFixed(1)}%`,
+    size: 1.5 + spread(0.5698) * 2.5,
+    duration,
+    // Negative: the sky is already full when the page opens.
+    delay: -spread(0.7321) * duration,
+    lavender: i % 3 === 0
+  };
+});
 
-const Starfield = ({ density = 1 }) => {
-  // density: 0.6–1.5 lets callers thin out the field on smaller heroes.
-  const stars =
-    density === 1
-      ? STAR_PRESET
-      : STAR_PRESET.filter((_, i) => i % Math.max(1, Math.round(1 / density)) === 0);
-
-  return (
-    <div
-      aria-hidden="true"
-      style={{
-        position: 'absolute',
-        inset: 0,
-        zIndex: 0,
-        pointerEvents: 'none',
-        overflow: 'hidden'
-      }}
-    >
-      {stars.map((star, i) => (
-        <motion.span
-          key={i}
-          initial={{ y: 0, opacity: 0 }}
-          animate={{
-            y: '-110vh',
-            opacity: [0, 0.9, 0.4, 1, 0.5, 0.9, 0]
-          }}
-          transition={{
-            duration: star.duration,
-            delay: star.delay,
-            repeat: Infinity,
-            ease: 'linear'
-          }}
-          style={{
-            position: 'absolute',
-            left: star.left,
-            bottom: -8,
-            height: star.size,
-            width: star.size,
-            boxShadow:
-              star.color === 'bg-accent'
-                ? '0 0 6px 1px rgba(217, 204, 229, 0.8)'
-                : '0 0 6px 1px rgba(255, 255, 255, 0.7)'
-          }}
-          className={`rounded-full ${star.color}`}
-        />
-      ))}
-    </div>
-  );
-};
+const Starfield = ({ density = 1 }) => (
+  <div
+    aria-hidden="true"
+    style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none', overflow: 'hidden' }}
+  >
+    {STARS.slice(0, Math.round(STARS.length * Math.min(1, density + 0.2))).map((star, i) => (
+      <span
+        key={i}
+        className="star"
+        style={{
+          left: star.left,
+          width: star.size,
+          height: star.size,
+          animationDuration: `${star.duration}s`,
+          animationDelay: `${star.delay}s`,
+          backgroundColor: star.lavender ? '#d9cce5' : '#ffffff'
+        }}
+      />
+    ))}
+  </div>
+);
 
 export default Starfield;

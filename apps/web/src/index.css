@@ -40,6 +40,40 @@
 	}
 }
 
+@keyframes starRise {
+	0% {
+		transform: translateY(0);
+		opacity: 0;
+	}
+	10% {
+		opacity: 0.95;
+	}
+	45% {
+		opacity: 0.45;
+	}
+	70% {
+		opacity: 1;
+	}
+	100% {
+		transform: translateY(-58rem);
+		opacity: 0;
+	}
+}
+
+.star {
+	position: absolute;
+	bottom: -6px;
+	border-radius: 9999px;
+	box-shadow: 0 0 7px 1px rgba(233, 224, 245, 0.75);
+	animation: starRise linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.star {
+		animation-play-state: paused;
+	}
+}
+
 @keyframes marquee {
 	to {
 		transform: translateX(-50%);
@@ -228,16 +262,6 @@
 		background: radial-gradient(ellipse at 50% 0%, rgba(99, 81, 254, 0.18), transparent 65%);
 	}
 
-	.hero-grid {
-		background-image:
-			linear-gradient(to right, rgba(217, 204, 229, 0.07) 1px, transparent 1px),
-			linear-gradient(to bottom, rgba(217, 204, 229, 0.07) 1px, transparent 1px);
-		background-size: 56px 56px;
-		mask-image: radial-gradient(ellipse at 70% 30%, black, transparent 70%);
-		-webkit-mask-image: radial-gradient(ellipse at 70% 30%, black, transparent 70%);
-		pointer-events: none;
-	}
-
 	.page-hero > * {
 		@apply relative z-10;
 	}
@@ -248,6 +272,16 @@
 }
 
 @layer utilities {
+	/* The home page has many sections: keep them closer together */
+	.home-tight > section:not(.page-hero) {
+		padding-top: 3.5rem;
+		padding-bottom: 3.5rem;
+	}
+
+	.home-tight > section[aria-label='Results'] {
+		padding: 0;
+	}
+
 	.rv-wait {
 		opacity: 0;
 	}

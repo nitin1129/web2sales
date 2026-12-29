@@ -51,9 +51,10 @@ const NavDropdown = ({
   panelClassName = '',
   mega = false,
   renderPanel,
-  activePrefix,
-  align = 'center'
+  activePrefix
 }) => {
+  // Wide menus sit in the middle of the page, small ones under their heading.
+  const wide = mega || columns === 2;
   const [open, setOpen] = useState(false);
   const closeTimer = useRef(null);
   const wrapperRef = useRef(null);
@@ -94,7 +95,7 @@ const NavDropdown = ({
   return (
     <div
       ref={wrapperRef}
-      className={mega ? '' : 'relative'}
+      className={wide ? '' : 'relative'}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
     >
@@ -115,20 +116,18 @@ const NavDropdown = ({
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.98 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-            className={`absolute top-full z-40 ${
-              mega
-                ? 'inset-x-4 sm:inset-x-6 lg:inset-x-8'
-                : align === 'right'
-                  ? 'right-0 pt-3'
-                  : 'left-1/2 -translate-x-1/2 pt-3'
+          <div
+            className={`pointer-events-none absolute top-full z-40 flex justify-center ${
+              wide ? 'inset-x-0' : 'left-1/2 w-0'
             } ${panelClassName}`}
           >
-            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_30px_70px_-30px_rgba(15,23,42,0.35)] ring-1 ring-primary/5">
+            <motion.div
+              initial={{ opacity: 0, y: 8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 4, scale: 0.98 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="pointer-events-auto flex-shrink-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_30px_70px_-30px_rgba(15,23,42,0.35)] ring-1 ring-primary/5"
+            >
               {renderPanel ? renderPanel(() => setOpen(false)) : null}
               {items.length > 0 && (
                 <ul className={`grid gap-1 p-3 ${columns === 2 ? 'w-[45rem] grid-cols-2' : 'w-[20.5rem]'}`}>
@@ -139,8 +138,8 @@ const NavDropdown = ({
                   ))}
                 </ul>
               )}
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         )}
       </AnimatePresence>
     </div>

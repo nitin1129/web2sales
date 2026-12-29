@@ -9,8 +9,8 @@ import { getCaseStudy } from '@/data/work.js';
 import { SHOW_DRAFTS } from '@/lib/drafts.js';
 
 /** Shows a section when it has content; on staging, a reminder of what is missing. */
-const Optional = ({ has, eyebrow, title, missing, children }) => {
-  if (!has && !SHOW_DRAFTS) return null;
+const Optional = ({ has, optional, eyebrow, title, missing, children }) => {
+  if (!has && (optional || !SHOW_DRAFTS)) return null;
   return (
     <Section eyebrow={eyebrow} title={title}>
       {has ? children : <DraftBadge>{missing}</DraftBadge>}
@@ -52,6 +52,7 @@ const CaseStudyPage = () => {
 
       <Optional
         has={Boolean(study.problem)}
+        optional={study.ownProduct}
         eyebrow="The problem"
         title="Where they started"
         missing="Nitin to supply: the problem this client had before the project"
@@ -68,7 +69,7 @@ const CaseStudyPage = () => {
             </li>
           ))}
         </ul>
-        {study.services.length > 0 ? (
+        {study.ownProduct ? null : study.services.length > 0 ? (
           <>
             <h3 className="mt-12 mb-5 text-xl font-bold text-slate-900">Services used</h3>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -94,6 +95,7 @@ const CaseStudyPage = () => {
 
       <Optional
         has={study.results.length > 0}
+        optional={study.ownProduct}
         eyebrow="Results"
         title="What changed"
         missing="Nitin to supply: results with numbers and dates"

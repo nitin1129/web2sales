@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowRight,
@@ -6,6 +6,7 @@ import {
   Briefcase,
   CalendarClock,
   ChevronDown,
+  ChevronRight,
   Gift,
   HeartPulse,
   Info,
@@ -17,7 +18,7 @@ import {
   X
 } from 'lucide-react';
 import BirdLogo from './BirdLogo.jsx';
-import NavDropdown, { NAV_ITEM } from './NavDropdown.jsx';
+import NavDropdown, { MenuItem, NAV_ITEM } from './NavDropdown.jsx';
 import { WhatsAppUsButton } from './Cta.jsx';
 import { GROUPS, SERVICES, groupHref } from '@/data/services.js';
 import { ALL_INDUSTRIES } from '@/lib/tracks.js';
@@ -56,55 +57,63 @@ const aboutItems = [
   { icon: Gift, label: 'Referral program', description: 'Earn ₹2,000 per website project.', to: '/referral-program' }
 ];
 
-const ServicesMenu = ({ close }) => (
-  <>
-    <div className="grid grid-cols-4 divide-x divide-slate-100 p-4">
-      {GROUPS.map((group) => {
-        const Icon = group.icon;
-        return (
-          <div key={group.slug} className="px-2">
-            <Link
-              to={groupHref(group.slug)}
+/** Groups on the left; pointing at one shows its services on the right. */
+const ServicesMenu = ({ close }) => {
+  const [active, setActive] = useState(GROUPS[0].slug);
+  const group = GROUPS.find((g) => g.slug === active);
+  const timer = useRef(null);
+  const showSoon = (slug) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setActive(slug), 120);
+  };
+  useEffect(() => () => clearTimeout(timer.current), []);
+  return (
+    <div className="flex w-[45rem]">
+      <div className="flex w-56 flex-shrink-0 flex-col gap-1 bg-violet-50/70 p-3">
+        {GROUPS.map(({ slug, name, icon: Icon }) => (
+          <Link
+            key={slug}
+            to={groupHref(slug)}
+            onClick={close}
+            onMouseEnter={() => showSoon(slug)}
+            // Heading right means they're on their way to a service: don't switch group under them.
+            onMouseMove={(e) => e.movementX > 0 && slug !== active && showSoon(slug)}
+            onMouseLeave={() => clearTimeout(timer.current)}
+            onFocus={() => setActive(slug)}
+            className={`flex h-14 items-center gap-3 rounded-xl px-3 text-sm font-semibold transition-colors ${
+              slug === active ? 'bg-white text-primary shadow-sm' : 'text-slate-700'
+            }`}
+          >
+            <Icon className="h-5 w-5 flex-shrink-0" />
+            <span className="flex-1">{name}</span>
+            <ChevronRight className={`h-4 w-4 transition-opacity ${slug === active ? '' : 'opacity-0'}`} />
+          </Link>
+        ))}
+        <Link
+          to="/services"
+          onClick={close}
+          className="mt-auto flex h-11 items-center gap-1.5 px-3 text-sm font-semibold text-primary hover:underline"
+        >
+          See all services
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+      <ul key={active} className="page-in min-h-[21.75rem] flex-1 space-y-1 p-3">
+        {group.services.map((slug) => (
+          <li key={slug}>
+            <MenuItem
+              icon={SERVICES[slug].icon}
+              label={SERVICES[slug].name}
+              description={SERVICES[slug].promise.split('. ')[0].replace(/\.?$/, '.')}
+              to={SERVICES[slug].href}
               onClick={close}
-              className="flex h-11 items-center gap-2 px-3 text-base font-bold text-primary hover:underline"
-            >
-              <Icon className="h-4 w-4" />
-              {group.name}
-            </Link>
-            <ul className="space-y-1">
-              {group.services.map((slug) => (
-                <li key={slug}>
-                  <Link
-                    to={SERVICES[slug].href}
-                    onClick={close}
-                    className="group/item flex h-[5.25rem] flex-col justify-center rounded-xl px-3 transition-colors hover:bg-primary/10"
-                  >
-                    <span className="truncate text-sm font-semibold text-slate-900 group-hover/item:text-primary">
-                      {SERVICES[slug].name}
-                    </span>
-                    <span className="mt-0.5 line-clamp-2 text-xs leading-snug text-slate-600">
-                      {SERVICES[slug].promise.split('. ')[0].replace(/\.?$/, '.')}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        );
-      })}
+            />
+          </li>
+        ))}
+      </ul>
     </div>
-    <div className="border-t border-slate-200/70 bg-slate-50/70 px-6 py-3">
-      <Link
-        to="/services"
-        onClick={close}
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-      >
-        See all services
-        <ArrowRight className="h-4 w-4" />
-      </Link>
-    </div>
-  </>
-);
+  );
+};
 
 const MobileAccordion = ({ name, open, onToggle, children }) => (
   <div className="rounded-2xl border border-slate-200/70 bg-white overflow-hidden">
@@ -216,7 +225,7 @@ const Header = () => {
             </Link>
             <NavDropdown label="Work" activePrefix="/work" items={workItems} />
             <NavDropdown label="Resources" activePrefix="/resources" items={resourcesItems} />
-            <NavDropdown label="About" items={aboutItems} align="right" />
+            <NavDropdown label="About" items={aboutItems} />
           </nav>
 
           <Link

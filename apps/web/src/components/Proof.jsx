@@ -25,6 +25,24 @@ export const SiteShot = ({ study, className = '' }) => (
 );
 
 /** `wide` puts the screenshot beside the text, for a project shown on its own. */
+export const CaseStudyThumb = ({ slug }) => {
+  const study = getCaseStudy(slug);
+  return (
+    <Link to={`/work/${slug}`} data-reveal className="group relative block overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white p-3 card-hover">
+      <div className="h-52 overflow-hidden rounded-2xl">
+        <SiteShot study={study} className="border-0 shadow-none" />
+      </div>
+      <span className="flex items-center justify-between gap-3 px-3 pb-2 pt-4">
+        <span>
+          <span className="block font-bold text-slate-900">{study.client}</span>
+          <span className="block text-sm text-slate-600">{study.subtitle}</span>
+        </span>
+        <ArrowRight className="h-5 w-5 flex-shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+      </span>
+    </Link>
+  );
+};
+
 export const CaseStudyCard = ({ slug, wide = false }) => {
   const study = getCaseStudy(slug);
   const Icon = study.icon;
@@ -41,7 +59,10 @@ export const CaseStudyCard = ({ slug, wide = false }) => {
           <Icon className="h-6 w-6" />
         </span>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-primary">{study.industryLabel}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+            {study.industryLabel}
+            {study.ownProduct && ' · Our own product'}
+          </p>
           <h3 className="text-lg font-bold text-slate-900">{study.client}</h3>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, MessageCircle, Plus, Sparkles, X } from 'lucide-react';
 import { BookCallButton, BuyNowButton } from '@/components/Cta.jsx';
@@ -13,13 +13,8 @@ const isBundle = (id) => BUNDLE_IDS.includes(id);
 /** Tap services, see the price change live, and get told when a bundle costs less. */
 const PlanBuilder = () => {
   const [ids, setIds] = useState(['website', 'google-business-profile']);
-  const ref = useRef(null);
   const totals = planTotals(ids);
   const bundle = ids.some(isBundle) ? null : bestBundle(ids);
-
-  useEffect(() => {
-    if (window.location.hash === '#builder') ref.current.scrollIntoView();
-  }, []);
 
   // One option per service: picking another tier swaps it.
   const toggle = (id) => {
@@ -30,7 +25,7 @@ const PlanBuilder = () => {
   };
 
   return (
-    <div ref={ref} id="builder" className="scroll-mt-40">
+    <div id="builder" className="scroll-mt-40">
       <div className="mb-8 flex flex-wrap items-center gap-2">
         <span className="mr-1 text-sm font-semibold text-slate-600">Start from a bundle:</span>
         {BUNDLE_IDS.map((id) => (
