@@ -63,7 +63,7 @@ const CaseStudyPage = () => {
         <ul className="grid gap-x-10 gap-y-4 md:grid-cols-2">
           {study.delivered.map((item) => (
             <li key={item} className="flex items-start gap-3 text-slate-700">
-              <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-500" />
+              <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-violet-500" />
               {item}
             </li>
           ))}

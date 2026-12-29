@@ -8,9 +8,9 @@ import { getService } from '@/data/services.js';
 export const SiteShot = ({ study, className = '' }) => (
   <div className={`overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-lg ${className}`}>
     <div aria-hidden className="flex items-center gap-1.5 px-3 py-2">
-      <span className="h-2 w-2 rounded-full bg-rose-400" />
-      <span className="h-2 w-2 rounded-full bg-amber-400" />
-      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+      <span className="h-2 w-2 rounded-full bg-violet-400" />
+      <span className="h-2 w-2 rounded-full bg-violet-400" />
+      <span className="h-2 w-2 rounded-full bg-violet-400" />
       <span className="ml-2 text-xs text-slate-600">{study.site.label}</span>
     </div>
     <img

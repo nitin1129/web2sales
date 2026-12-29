@@ -11,8 +11,10 @@ the API under `/api` and the built website for everything else.
 
 ```bash
 npm install
-npm run build   # build the website into dist/apps/web
-npm start       # website + API together on http://localhost:3001
+npm run site    # builds the website, then starts website + API on http://localhost:3001
+
+# while editing code: both at once, pages refresh by themselves
+npm run dev     # website on http://localhost:3000, API on http://localhost:3001
 ```
 
 This repo is an **npm-workspace monorepo** with three folders:

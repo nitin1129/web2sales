@@ -3,6 +3,36 @@ import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 
+/** One menu row. Every row in every menu has this same size. */
+export const MenuItem = ({ icon: Icon, label, description, to, badge, highlight, onClick }) => (
+  <Link
+    to={to}
+    onClick={onClick}
+    className={`group/item flex h-16 items-center gap-3 rounded-xl px-3 transition-colors hover:bg-primary/10 ${
+      highlight ? 'bg-primary/5 ring-1 ring-primary/25' : ''
+    }`}
+  >
+    <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover/item:scale-110 group-hover/item:bg-primary group-hover/item:text-white">
+      <Icon className="h-5 w-5" />
+    </span>
+    <span className="min-w-0 flex-1">
+      <span className="flex items-center gap-2">
+        <span className="truncate text-sm font-semibold text-slate-900">{label}</span>
+        {badge && (
+          <span className="rounded-full bg-primary px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+            {badge}
+          </span>
+        )}
+      </span>
+      <span className="block truncate text-xs text-slate-600">{description}</span>
+    </span>
+  </Link>
+);
+
+/** Shared by all top-level menu links, so they take equal space. */
+export const NAV_ITEM =
+  'relative inline-flex h-10 w-[5.9rem] items-center justify-center gap-1 rounded-full text-sm font-medium transition-colors xl:w-[7rem]';
+
 /**
  * Hover/click dropdown for nav. Opens on mouseenter, closes on mouseleave
  * (with a short delay so the cursor can travel to the panel) or on outside
@@ -73,7 +103,7 @@ const NavDropdown = ({
         // Hover has already opened it for a mouse, so only the keyboard toggles.
         onClick={(e) => setOpen((v) => (e.detail === 0 ? !v : true))}
         aria-expanded={open}
-        className={`relative inline-flex items-center gap-1 px-3 xl:px-4 py-2 text-sm font-medium rounded-full transition-colors ${
+        className={`${NAV_ITEM} ${
           isActive ? 'text-primary' : 'text-slate-600 hover:text-primary'
         }`}
       >
@@ -100,68 +130,15 @@ const NavDropdown = ({
           >
             <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_30px_70px_-30px_rgba(15,23,42,0.35)] ring-1 ring-primary/5">
               {renderPanel ? renderPanel(() => setOpen(false)) : null}
-              <div
-                className={`${renderPanel ? 'hidden' : 'p-3 grid'} gap-1 ${
-                  columns === 2 ? 'sm:grid-cols-2 sm:w-[34rem]' : 'w-72'
-                }`}
-              >
-                {items.map((item) => {
-                  const Icon = item.icon;
-                  const inner = (
-                    <div
-                      className={`flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-primary/5 ${
-                        item.highlight ? 'bg-primary/5 ring-1 ring-primary/20' : ''
-                      }`}
-                    >
-                      <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover/item:bg-primary group-hover/item:text-primary-foreground transition-colors">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <span className="flex-1 min-w-0">
-                        <span className="flex items-center gap-2">
-                          <span className="text-sm font-semibold text-slate-900">{item.label}</span>
-                          {item.badge && (
-                            <span className="inline-flex items-center rounded-full bg-primary px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
-                              {item.badge}
-                            </span>
-                          )}
-                          {item.soon && (
-                            <span className="inline-flex items-center rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-700 ring-1 ring-amber-200">
-                              Soon
-                            </span>
-                          )}
-                        </span>
-                        {item.description && (
-                          <span className="mt-0.5 block text-xs text-slate-500 leading-snug">
-                            {item.description}
-                          </span>
-                        )}
-                      </span>
-                    </div>
-                  );
-                  if (item.to) {
-                    return (
-                      <Link
-                        key={item.label}
-                        to={item.to}
-                        className="group/item block"
-                      >
-                        {inner}
-                      </Link>
-                    );
-                  }
-                  return (
-                    <a
-                      key={item.label}
-                      href={item.href || '#'}
-                      className="group/item block"
-                      target={item.external ? '_blank' : undefined}
-                      rel={item.external ? 'noopener noreferrer' : undefined}
-                    >
-                      {inner}
-                    </a>
-                  );
-                })}
-              </div>
+              {items.length > 0 && (
+                <ul className={`grid gap-1 p-3 ${columns === 2 ? 'w-[45rem] grid-cols-2' : 'w-[20.5rem]'}`}>
+                  {items.map((item) => (
+                    <li key={item.label}>
+                      <MenuItem {...item} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </motion.div>
         )}

@@ -65,25 +65,28 @@ const IndustriesPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {ALL_INDUSTRIES.map((ind, index) => {
               const Icon = ind.icon;
+              const lead = index === 0;
               return (
-                <Reveal key={ind.slug} delay={index * 0.05}>
+                <Reveal key={ind.slug} delay={index * 0.05} className={lead ? 'md:col-span-2 lg:col-span-3' : ''}>
                   <Link
                     to={ind.href}
-                    className="group relative h-full block overflow-hidden rounded-3xl border border-slate-200/70 bg-white p-7 md:p-8 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.2)] hover:border-primary/30 hover:-translate-y-1 hover:shadow-[0_30px_70px_-30px_rgba(98,85,164,0.3)] transition-all"
+                    className={`group relative h-full block overflow-hidden rounded-3xl border p-7 md:p-8 shadow-[0_20px_50px_-30px_rgba(15,23,42,0.2)] hover:border-primary/30 hover:-translate-y-1 hover:shadow-[0_30px_70px_-30px_rgba(98,85,164,0.3)] transition-all ${
+                      lead ? 'dark-section border-transparent' : 'border-slate-200/70 bg-white'
+                    }`}
                   >
                     <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/5 transition-all duration-500 group-hover:scale-150 group-hover:bg-primary/10" />
                     <div className="relative flex flex-col h-full">
                       <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-[#3d3175] text-primary-foreground shadow-md shadow-primary/30 mb-5">
                         <Icon className="h-6 w-6" />
                       </span>
-                      <h2 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
+                      <h2 className={`text-xl md:text-2xl font-bold tracking-tight ${lead ? 'text-white' : 'text-slate-900'}`}>
                         {ind.label}
                       </h2>
-                      <p className="mt-1 text-sm font-medium text-primary/80">{ind.tagline}</p>
-                      <p className="mt-3 text-sm text-slate-600 leading-relaxed flex-1">
+                      <p className={`mt-1 text-sm font-medium ${lead ? 'text-accent' : 'text-primary'}`}>{ind.tagline}</p>
+                      <p className={`mt-3 text-sm leading-relaxed flex-1 max-w-3xl ${lead ? 'text-slate-300' : 'text-slate-600'}`}>
                         {ind.description}
                       </p>
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2 transition-all">
+                      <span className={`mt-5 inline-flex items-center gap-1.5 text-sm font-semibold group-hover:gap-2 transition-all ${lead ? 'text-white' : 'text-primary'}`}>
                         See what we do
                         <ArrowRight className="h-4 w-4" />
                       </span>

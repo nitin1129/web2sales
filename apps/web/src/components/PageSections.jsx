@@ -15,10 +15,10 @@ export const PageHero = ({ breadcrumb, eyebrow, icon: Icon, title, copy, visual,
   <section className="page-hero relative">
     <Starfield density={0.7} />
     <div aria-hidden className="hero-grid !absolute inset-0 !z-0" />
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 lg:pt-10 lg:pb-24">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex min-h-[26rem] flex-col justify-center py-12 lg:min-h-[34rem] lg:py-16">
       {breadcrumb && <Breadcrumbs items={breadcrumb} />}
-      <div className={`mt-10 grid items-center gap-14 ${visual ? 'lg:grid-cols-[1.15fr_0.85fr]' : ''}`}>
-        <div className={visual ? '' : 'max-w-4xl'}>
+      <div className={`${breadcrumb ? 'mt-8' : ''} grid items-center gap-14 ${visual ? 'lg:grid-cols-[1.15fr_0.85fr]' : ''}`}>
+        <div className={visual ? '' : 'mx-auto max-w-4xl text-center'}>
           {eyebrow && (
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent backdrop-blur-sm">
               {Icon && <Icon className="h-3.5 w-3.5" />}
@@ -29,7 +29,7 @@ export const PageHero = ({ breadcrumb, eyebrow, icon: Icon, title, copy, visual,
             {title}
           </h1>
           {copy && (
-            <p className="mt-6 text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed">{copy}</p>
+            <p className={`mt-6 text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed ${visual ? '' : 'mx-auto'}`}>{copy}</p>
           )}
           {children}
         </div>
@@ -117,12 +117,16 @@ export const StepGrid = ({ steps, dark = false }) => (
     <span
       aria-hidden
       className={`absolute left-[8%] right-[8%] top-[3.4rem] hidden h-0.5 lg:block bg-gradient-to-r ${
-        dark ? 'from-sky-400/60 via-violet-400/60 to-emerald-400/60' : 'from-sky-300 via-violet-400 to-emerald-300'
+        dark ? 'from-violet-400/60 via-violet-400/60 to-violet-400/60' : 'from-violet-300 via-violet-400 to-violet-300'
       }`}
     />
+    <span aria-hidden className="absolute left-[8%] right-[8%] top-[3.4rem] hidden lg:block motion-reduce:!hidden">
+      <span className="absolute -top-[5px] h-3 w-3 -translate-x-1/2 animate-[travel_5s_ease-in-out_infinite] rounded-full bg-violet-300 shadow-[0_0_18px_5px_rgba(167,139,250,0.75)]" />
+    </span>
     {steps.map((step, i) => (
       <li
         key={step.title}
+        data-spot
         className={`relative rounded-[1.75rem] p-7 transition-transform duration-300 hover:-translate-y-1 ${
           dark
             ? 'border border-white/10 bg-[#2a2150]/90 backdrop-blur-sm'
@@ -166,9 +170,10 @@ export const ProblemGrid = ({ problems }) => (
     {problems.map((p) => (
       <li
         key={p.title || p}
-        className="rounded-[1.75rem] border border-rose-100 bg-gradient-to-b from-rose-50 to-white p-7"
+        data-spot
+        className="relative rounded-[1.75rem] border border-violet-100 bg-gradient-to-b from-violet-50 to-white p-7"
       >
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-100 text-rose-600">
+        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
           <X className="h-5 w-5" strokeWidth={2.5} />
         </span>
         {p.title && <h3 className="mt-5 text-lg font-bold text-slate-900">{p.title}</h3>}

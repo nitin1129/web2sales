@@ -51,7 +51,7 @@ const PricingCard = ({ offerId, badge, highlight = false, learnMore = false, boo
           <Icon className="h-6 w-6" />
         </span>
         {badge && (
-          <span className="rounded-full bg-amber-300 px-3 py-1 text-right text-xs font-bold text-amber-950">{badge}</span>
+          <span className="rounded-full bg-violet-300 px-3 py-1 text-right text-xs font-bold text-violet-950">{badge}</span>
         )}
       </div>
 
@@ -101,7 +101,7 @@ const PricingCard = ({ offerId, badge, highlight = false, learnMore = false, boo
           <li key={item} className={`flex items-start gap-3 text-sm ${dark ? 'text-slate-100' : 'text-slate-700'}`}>
             <span
               className={`mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full ${
-                dark ? 'bg-emerald-400/20 text-emerald-300' : 'bg-emerald-100 text-emerald-700'
+                dark ? 'bg-violet-400/20 text-violet-300' : 'bg-violet-100 text-violet-700'
               }`}
             >
               <Check className="h-3 w-3" strokeWidth={3} />

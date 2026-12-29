@@ -16,8 +16,8 @@ import Reveal from '@/components/Reveal.jsx';
 
 const groups = [
   {
-    title: 'Articles',
-    description: 'Long-form writing on conversion, SEO, and shipping fast websites.',
+    title: 'Pick where to start',
+    description: 'Long-form writing, step-by-step guides, and videos of how we work.',
     items: [
       {
         icon: Newspaper,
@@ -31,13 +31,7 @@ const groups = [
         title: 'Guides',
         description: 'SEO guides and optimisation tips in one list, filtered by what you want to fix.',
         to: '/resources/guides'
-      }
-    ]
-  },
-  {
-    title: 'Media',
-    description: 'Watch how we work.',
-    items: [
+      },
       {
         icon: Video,
         title: 'Videos',

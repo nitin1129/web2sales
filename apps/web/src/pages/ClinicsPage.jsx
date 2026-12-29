@@ -91,7 +91,7 @@ const ClinicsPage = () => (
         <ul className="space-y-4">
           {included.map(([name, text]) => (
             <li key={name} className="flex items-start gap-4 rounded-2xl border border-slate-200/70 bg-slate-50/70 p-5">
-              <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-500" />
+              <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-violet-500" />
               <span className="text-slate-600">
                 <strong className="block text-slate-900">{name}</strong>
                 {text}

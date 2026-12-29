@@ -72,10 +72,16 @@ const WorkPage = () => {
           {shown.map((c) => (
             <CaseStudyCard key={c.slug} slug={c.slug} />
           ))}
-          <article className="flex h-full flex-col items-start justify-center rounded-3xl border-2 border-dashed border-primary/30 bg-primary/5 p-7">
-            <h3 className="text-xl font-bold text-slate-900">Your business could be next</h3>
-            <p className="mt-2 text-sm text-slate-600">Tell us what you want more of, and we’ll show you how to get there.</p>
-            <BookCallButton className="btn-primary mt-6 text-sm" />
+          <article
+            className={`relative flex flex-col items-start justify-between gap-6 rounded-[1.75rem] border-2 border-dashed border-primary/30 bg-primary/5 p-8 lg:p-10 ${
+              shown.length % 2 === 0 ? 'md:col-span-2 md:flex-row md:items-center' : 'justify-center'
+            }`}
+          >
+            <div>
+              <h3 className="text-2xl font-bold text-slate-900">Your business could be next</h3>
+              <p className="mt-2 text-slate-600">Tell us what you want more of, and we’ll show you how to get there.</p>
+            </div>
+            <BookCallButton className="btn-primary flex-shrink-0" />
           </article>
         </div>
         <p className="mt-10">

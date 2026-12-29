@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -7,6 +7,7 @@ import StatCounter from '@/components/StatCounter.jsx';
 import Starfield from '@/components/Starfield.jsx';
 import PricingCard from '@/components/PricingCard.jsx';
 import { BookCallButton, FinalCta, WhatsAppUsButton } from '@/components/Cta.jsx';
+import { Tilt } from '@/components/Motion.jsx';
 import { ServiceVisual } from '@/components/ServiceVisual.jsx';
 import { Section, StepGrid } from '@/components/PageSections.jsx';
 import { CaseStudyCard, TestimonialCard } from '@/components/Proof.jsx';
@@ -16,9 +17,12 @@ import { CASE_STUDIES, TESTIMONIALS } from '@/data/work.js';
 import { toneOf } from '@/lib/tones.js';
 import { ALL_INDUSTRIES } from '@/lib/tracks.js';
 
+// Loaded separately, so it doesn't slow the first screen.
+const PlanBuilder = lazy(() => import('@/components/PlanBuilder.jsx'));
+
 const stats = [
-  { stat: '100+', label: 'Websites Optimized' },
-  { stat: '3×', label: 'Average Conversion Increase' },
+  { to: 100, suffix: '+', label: 'Websites Optimized' },
+  { to: 3, suffix: '×', label: 'Average Conversion Increase' },
   { stat: '24/7', label: 'Lead Generation Automation' }
 ];
 
@@ -207,13 +211,13 @@ const HomePage = () => {
                 className="absolute -bottom-10 -left-10 h-48 w-48 rounded-full bg-primary/50 blur-3xl"
               />
 
-              <div className="relative rounded-[1.75rem] border border-white/15 bg-slate-900/80 backdrop-blur-xl shadow-[0_40px_120px_-40px_rgba(0,0,0,0.7)]">
+              <Tilt className="relative rounded-[1.75rem] border border-white/15 bg-slate-900/80 backdrop-blur-xl shadow-[0_40px_120px_-40px_rgba(0,0,0,0.7)]">
                 {/* browser chrome */}
                 <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10">
                   <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
                   </div>
                   <div className="flex-1 max-w-[220px] rounded-full bg-white/5 border border-white/10 px-3 py-1 text-center">
                     <span className="text-[11px] font-mono text-slate-400">
@@ -225,11 +229,11 @@ const HomePage = () => {
                       <motion.span
                         animate={{ scale: [1, 2, 1], opacity: [0.6, 0, 0.6] }}
                         transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
-                        className="absolute inset-0 rounded-full bg-emerald-400"
+                        className="absolute inset-0 rounded-full bg-violet-400"
                       />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-violet-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
                     </span>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-violet-300">
                       Live
                     </span>
                   </div>
@@ -242,7 +246,7 @@ const HomePage = () => {
                       <p className="eyebrow-light">Launch report</p>
                       <p className="mt-1.5 text-2xl font-bold text-white">Your site, scored</p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/20 px-3 py-1 text-[11px] font-semibold text-emerald-300">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-400/10 border border-violet-400/20 px-3 py-1 text-[11px] font-semibold text-violet-300">
                       <ShieldCheck className="h-3 w-3" /> A+ grade
                     </span>
                   </div>
@@ -250,10 +254,10 @@ const HomePage = () => {
                   {/* Score bars */}
                   <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-3.5">
                     {[
-                      { label: 'Performance', score: 98, color: 'from-emerald-400 to-accent' },
+                      { label: 'Performance', score: 98, color: 'from-violet-400 to-accent' },
                       { label: 'SEO', score: 100, color: 'from-accent to-primary' },
-                      { label: 'Accessibility', score: 96, color: 'from-primary to-fuchsia-400' },
-                      { label: 'Best practices', score: 100, color: 'from-fuchsia-400 to-rose-400' },
+                      { label: 'Accessibility', score: 96, color: 'from-primary to-violet-400' },
+                      { label: 'Best practices', score: 100, color: 'from-violet-400 to-violet-400' },
                     ].map((row, i) => (
                       <div key={row.label}>
                         <div className="flex items-center justify-between text-[11px] mb-1.5">
@@ -281,20 +285,20 @@ const HomePage = () => {
                         Largest paint
                       </p>
                       <p className="mt-1.5 text-xl font-bold text-white">0.6s</p>
-                      <p className="mt-0.5 text-[11px] text-emerald-300">↓ from 3.2s</p>
+                      <p className="mt-0.5 text-[11px] text-violet-300">↓ from 3.2s</p>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                       <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                         Bundle size
                       </p>
                       <p className="mt-1.5 text-xl font-bold text-white">48 kB</p>
-                      <p className="mt-0.5 text-[11px] text-emerald-300">↓ 84% smaller</p>
+                      <p className="mt-0.5 text-[11px] text-violet-300">↓ 84% smaller</p>
                     </div>
                   </div>
 
                   {/* status row */}
                   <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
-                    <span className="inline-flex flex-shrink-0 h-6 w-6 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/30">
+                    <span className="inline-flex flex-shrink-0 h-6 w-6 items-center justify-center rounded-full bg-violet-400/15 text-violet-300 ring-1 ring-violet-400/30">
                       <CheckCircle className="h-3.5 w-3.5" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -305,7 +309,7 @@ const HomePage = () => {
                     <span className="text-[10px] font-mono text-slate-500 flex-shrink-0">mobile · desktop</span>
                   </div>
                 </div>
-              </div>
+              </Tilt>
             </motion.div>
           </div>
         </div>
@@ -317,10 +321,22 @@ const HomePage = () => {
           {stats.map((item) => (
             <div key={item.label} className="flex flex-col-reverse">
               <dt className="mt-1 text-sm text-slate-600">{item.label}</dt>
-              <dd className="bg-gradient-to-br from-primary to-violet-400 bg-clip-text text-5xl font-bold text-transparent">{item.stat}</dd>
+              <dd className="bg-gradient-to-br from-primary to-violet-400 bg-clip-text text-5xl font-bold text-transparent">{item.stat || <StatCounter to={item.to} suffix={item.suffix} />}</dd>
             </div>
           ))}
         </dl>
+        <div aria-hidden className="overflow-hidden border-t border-slate-200/70 py-5 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+          <div className="marquee flex w-max animate-[marquee_45s_linear_infinite] hover:[animation-play-state:paused]">
+            {[0, 1].map((copy) =>
+              Object.values(SERVICES).map(({ slug, name, icon: Icon }) => (
+                <span key={slug + copy} className="flex items-center gap-2.5 whitespace-nowrap px-7 font-semibold text-slate-500">
+                  <Icon className="h-5 w-5 text-primary" />
+                  {name}
+                </span>
+              ))
+            )}
+          </div>
+        </div>
       </section>
 
       {/* The problem */}
@@ -343,11 +359,12 @@ const HomePage = () => {
               return (
                 <li
                   key={point.title}
-                  className={`rounded-[1.75rem] border border-rose-100 bg-gradient-to-br from-rose-50 via-white to-white p-7 shadow-[0_18px_50px_-38px_rgba(190,18,60,0.5)] transition-transform duration-300 hover:-translate-y-1.5 ${
+                  data-spot
+                  className={`relative rounded-[1.75rem] border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-white p-7 shadow-[0_18px_50px_-38px_rgba(190,18,60,0.5)] transition-transform duration-300 hover:-translate-y-1.5 ${
                     index % 2 ? 'sm:translate-y-8 sm:hover:translate-y-6' : ''
                   }`}
                 >
-                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-orange-500 text-white shadow-lg shadow-rose-500/25">
+                  <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-violet-500 text-white shadow-lg shadow-violet-500/25">
                     <Icon className="h-7 w-7" />
                   </span>
                   <h3 className="mt-6 text-xl font-bold text-slate-900">{point.title}</h3>
@@ -387,10 +404,17 @@ const HomePage = () => {
                   onClick={() => setActiveSolution(index)}
                   className={`flex flex-col items-start gap-3 rounded-2xl border p-4 text-left transition-all duration-300 sm:flex-row sm:items-center ${
                     active
-                      ? 'border-transparent bg-white shadow-[0_20px_45px_-25px_rgba(76,61,143,0.6)] ring-2 ring-primary'
+                      ? 'relative border-transparent bg-white shadow-[0_20px_45px_-25px_rgba(76,61,143,0.6)]'
                       : 'border-slate-200 bg-white/60 hover:bg-white hover:shadow-lg'
                   }`}
                 >
+                  {active && (
+                    <motion.span
+                      layoutId="outcome-ring"
+                      transition={{ type: 'spring', stiffness: 350, damping: 32 }}
+                      className="absolute inset-0 rounded-2xl ring-2 ring-primary"
+                    />
+                  )}
                   <span className={`inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl ${toneOf(group.slug).icon}`}>
                     <Icon className="h-5 w-5" />
                   </span>
@@ -423,7 +447,7 @@ const HomePage = () => {
                           to={SERVICES[slug].href}
                           className="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 font-semibold transition-colors hover:bg-white/15"
                         >
-                          <CheckCircle className="h-5 w-5 flex-shrink-0 text-emerald-300" />
+                          <CheckCircle className="h-5 w-5 flex-shrink-0 text-violet-300" />
                           {SERVICES[slug].name}
                           <ArrowRight className="ml-auto h-4 w-4 flex-shrink-0 opacity-50 transition-transform group-hover:translate-x-1" />
                         </Link>
@@ -469,7 +493,11 @@ const HomePage = () => {
             />
           ))}
         </div>
-        <p className="mt-10">
+        <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a href="#plan" className="btn-primary">
+            Build your own plan
+            <ArrowRight className="ml-2 h-4 w-4" />
+          </a>
           <Link to="/pricing" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
             See all prices
             <ArrowRight className="h-4 w-4" />
@@ -477,6 +505,17 @@ const HomePage = () => {
         </p>
       </Section>
 
+      {/* Interactive plan builder */}
+      <Section
+        id="plan"
+        eyebrow="Build your plan"
+        title="Tap what you need. See the price."
+        copy="Mix any services and watch the total change. If a bundle is cheaper, we’ll tell you."
+      >
+        <Suspense fallback={<div className="min-h-[40rem]" />}>
+          <PlanBuilder />
+        </Suspense>
+      </Section>
       {/* Industries */}
       <Section eyebrow="Industries" title="Made for businesses like yours">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -498,7 +537,7 @@ const HomePage = () => {
                       <Icon className="h-6 w-6" />
                     </span>
                     {lead && (
-                      <span className="rounded-full bg-amber-300 px-3 py-1 text-xs font-bold text-amber-950">
+                      <span className="rounded-full bg-violet-300 px-3 py-1 text-xs font-bold text-violet-950">
                         Clinic Growth Package
                       </span>
                     )}

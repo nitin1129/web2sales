@@ -142,7 +142,7 @@ const ServiceView = ({ service }) => {
         <ul className="grid gap-4 md:grid-cols-2">
           {service.included.map((item) => (
             <li key={item} className="flex items-start gap-3 rounded-2xl border border-slate-200/70 bg-slate-50/70 p-4 text-slate-800">
-              <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-500" />
+              <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-violet-500" />
               <span>{item}</span>
             </li>
           ))}

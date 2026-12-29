@@ -17,7 +17,7 @@ import {
   X
 } from 'lucide-react';
 import BirdLogo from './BirdLogo.jsx';
-import NavDropdown from './NavDropdown.jsx';
+import NavDropdown, { NAV_ITEM } from './NavDropdown.jsx';
 import { WhatsAppUsButton } from './Cta.jsx';
 import { GROUPS, SERVICES, groupHref } from '@/data/services.js';
 import { ALL_INDUSTRIES } from '@/lib/tracks.js';
@@ -58,30 +58,32 @@ const aboutItems = [
 
 const ServicesMenu = ({ close }) => (
   <>
-    <div className="grid grid-cols-4 gap-6 p-6">
+    <div className="grid grid-cols-4 divide-x divide-slate-100 p-4">
       {GROUPS.map((group) => {
         const Icon = group.icon;
         return (
-          <div key={group.slug}>
+          <div key={group.slug} className="px-2">
             <Link
               to={groupHref(group.slug)}
               onClick={close}
-              className="flex items-center gap-2 text-sm font-bold text-primary hover:underline"
+              className="flex h-11 items-center gap-2 px-3 text-base font-bold text-primary hover:underline"
             >
               <Icon className="h-4 w-4" />
               {group.name}
             </Link>
-            <ul className="mt-2 -mx-2">
+            <ul className="space-y-1">
               {group.services.map((slug) => (
                 <li key={slug}>
                   <Link
                     to={SERVICES[slug].href}
                     onClick={close}
-                    className="block rounded-xl px-2 py-2 transition-colors hover:bg-primary/5"
+                    className="group/item flex h-[5.25rem] flex-col justify-center rounded-xl px-3 transition-colors hover:bg-primary/10"
                   >
-                    <span className="block text-sm font-semibold text-slate-900">{SERVICES[slug].name}</span>
-                    <span className="mt-0.5 block text-xs text-slate-500 leading-snug">
-                      {SERVICES[slug].promise}
+                    <span className="truncate text-sm font-semibold text-slate-900 group-hover/item:text-primary">
+                      {SERVICES[slug].name}
+                    </span>
+                    <span className="mt-0.5 line-clamp-2 text-xs leading-snug text-slate-600">
+                      {SERVICES[slug].promise.split('. ')[0].replace(/\.?$/, '.')}
                     </span>
                   </Link>
                 </li>
@@ -190,7 +192,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-20 gap-4">
           <Link to="/" className="flex items-center gap-3 group" aria-label="GMDS Technologies, home">
             <BirdLogo className="h-11 w-auto transition-transform duration-300 group-hover:scale-105" />
-            <span className="hidden sm:inline-block text-lg font-semibold tracking-tight text-slate-900">
+            <span className="hidden whitespace-nowrap sm:inline-block lg:hidden xl:inline-block text-lg font-semibold tracking-tight text-slate-900">
               GMDS Technologies
             </span>
           </Link>
@@ -206,7 +208,7 @@ const Header = () => {
             <Link
               to="/pricing"
               aria-current={pricingActive ? 'page' : undefined}
-              className={`px-3 xl:px-4 py-2 text-sm font-medium rounded-full transition-colors ${
+              className={`${NAV_ITEM} ${
                 pricingActive ? 'text-primary' : 'text-slate-600 hover:text-primary'
               }`}
             >

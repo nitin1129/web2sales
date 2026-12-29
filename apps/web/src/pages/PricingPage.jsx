@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Tag } from 'lucide-react';
 import SEO from '@/components/SEO.jsx';
+import PlanBuilder from '@/components/PlanBuilder.jsx';
 import PricingCard from '@/components/PricingCard.jsx';
 import { BookCallButton, FinalCta } from '@/components/Cta.jsx';
 import { Banner, FaqList, PageHero, Section } from '@/components/PageSections.jsx';
@@ -92,6 +93,7 @@ const PricingPage = () => (
     <nav aria-label="Price sections" className="sticky top-20 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
       <ul className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
         {[
+          ['build', 'Build your plan'],
           ['start', 'Start here'],
           ['bundles', 'Bundles'],
           ['monthly', 'Monthly plans'],
@@ -110,6 +112,16 @@ const PricingPage = () => (
         ))}
       </ul>
     </nav>
+
+    <Section
+      id="build"
+      tone="tint"
+      eyebrow="Build your plan"
+      title="Tap what you need. See the price."
+      copy="Mix any services and watch the total change. If a bundle is cheaper, we’ll tell you."
+    >
+      <PlanBuilder />
+    </Section>
 
     <Section id="start" eyebrow="Start here" title="A small first step">
       <CardGrid ids={['audit', 'website', 'website-pro']} />

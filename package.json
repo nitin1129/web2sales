@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently --kill-others --raw \"npm run dev --prefix apps/web\" \"npm run dev --prefix apps/api\" \"npm run dev --prefix apps/pocketbase\"",
+    "dev": "concurrently --kill-others --names web,api -c magenta,cyan \"npm run dev:web\" \"npm run dev:api\"",
+    "site": "npm run build && npm start",
     "dev:web": "npm run dev --prefix apps/web",
     "dev:api": "npm run dev --prefix apps/api",
     "dev:pocketbase": "npm run dev --prefix apps/pocketbase",

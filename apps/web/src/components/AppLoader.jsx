@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import BirdLogo from './BirdLogo.jsx';
 
-const MIN_MS = 1400;
-const MAX_MS = 2600;
+// Short on purpose: just long enough not to flash.
+const MIN_MS = 250;
+const MAX_MS = 900;
 
 const AppLoader = () => {
   const [visible, setVisible] = useState(true);
@@ -41,7 +42,7 @@ const AppLoader = () => {
           key="splash"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.45, ease: 'easeOut' }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
           aria-hidden={!visible}
           className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden"
           style={{
