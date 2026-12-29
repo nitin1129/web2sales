@@ -254,10 +254,10 @@ const HomePage = () => {
                   {/* Score bars */}
                   <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-3.5">
                     {[
-                      { label: 'Performance', score: 98, color: 'from-violet-400 to-accent' },
+                      { label: 'Performance', score: 98, color: 'from-emerald-400 to-accent' },
                       { label: 'SEO', score: 100, color: 'from-accent to-primary' },
-                      { label: 'Accessibility', score: 96, color: 'from-primary to-violet-400' },
-                      { label: 'Best practices', score: 100, color: 'from-violet-400 to-violet-400' },
+                      { label: 'Accessibility', score: 96, color: 'from-primary to-fuchsia-400' },
+                      { label: 'Best practices', score: 100, color: 'from-fuchsia-400 to-rose-400' },
                     ].map((row, i) => (
                       <div key={row.label}>
                         <div className="flex items-center justify-between text-[11px] mb-1.5">
