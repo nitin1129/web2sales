@@ -1,4 +1,5 @@
 import './env.js';
+import './utils/import-data.js';
 import compression from 'compression';
 import express from 'express';
 import cors from 'cors';
